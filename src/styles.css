@@ -512,21 +512,42 @@ a.btn:hover { background: var(--surface-3); color: var(--text); }
 .track > .active-quest {
   flex: 0 0 auto; margin: 8px; width: calc(100% - 16px);
 }
+/* The card is two targets: the body carries the map to the quest, the chevron
+   opens it. One tap should do the thing you opened the map for. */
 .active-quest {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  display: flex; flex-direction: row; align-items: center; gap: 10px;
   padding: 16px; text-align: left;
   background: var(--surface); border: none; border-radius: var(--r-md);
   box-shadow: var(--shadow-md);
 }
+.active-quest-main {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  flex: 1; min-width: 0;
+  padding: 0; background: none; border: none; text-align: left;
+}
+.active-quest-main:hover { background: none; }
 .active-quest:hover { background: var(--surface-2); }
+.active-quest-open {
+  display: grid; place-items: center; flex: 0 0 auto;
+  width: 40px; height: 40px; padding: 0;
+  border: none; border-radius: var(--pill);
+  background: var(--bg); color: var(--text);
+}
+.active-quest-open:hover { background: var(--surface-3); color: var(--text); }
 .active-quest-label {
   display: flex; align-items: center; gap: 8px;
   font-size: 15px; color: var(--text);
 }
 .active-quest-label svg { color: var(--text); }
-.active-quest > strong {
+/* said quietly, because it explains why tapping the card opens the quest
+   instead of moving the map */
+.active-quest-label em {
+  font-style: normal; font-size: 12px; color: var(--text-dim);
+}
+.active-quest-main > strong {
   font: 800 26px/1.15 Manrope, sans-serif; color: var(--accent);
   letter-spacing: -.01em;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .active-quest-chips, .rowcard-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .active-quest-chips i, .rowcard-chips i {

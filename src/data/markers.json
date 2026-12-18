@@ -1928,7 +1928,8 @@
    "category": "Entrance",
    "key": "entrance",
    "lat": 194.828,
-   "lng": 103.578
+   "lng": 103.578,
+   "name": "Secret Passage"
   },
   {
    "id": "m00216",
@@ -1936,7 +1937,8 @@
    "category": "Entrance",
    "key": "entrance",
    "lat": 199.031,
-   "lng": 103.266
+   "lng": 103.266,
+   "name": "Secret Passage"
   },
   {
    "id": "m00217",
@@ -6012,7 +6014,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 156.031,
-   "lng": 208.844
+   "lng": 208.844,
+   "name": "Diagram: Feline - Enhanced"
   },
   {
    "id": "m00673",
@@ -6020,7 +6023,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 100.671,
-   "lng": 177.343
+   "lng": 177.343,
+   "name": "Diagram: Feline - Enhanced (Underground)"
   },
   {
    "id": "m00674",
@@ -6028,7 +6032,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 184.469,
-   "lng": 62.484
+   "lng": 62.484,
+   "name": "Diagram: Feline - Basic"
   },
   {
    "id": "m00675",
@@ -6036,7 +6041,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 137.531,
-   "lng": 136.906
+   "lng": 136.906,
+   "name": "Diagram: Forgotten Wolven - Basic* (Underground)"
   },
   {
    "id": "m00676",
@@ -6044,7 +6050,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 144.234,
-   "lng": 134.609
+   "lng": 134.609,
+   "name": "Diagram: Feline - Enhanced"
   },
   {
    "id": "m00677",
@@ -6052,7 +6059,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 182.563,
-   "lng": 191.609
+   "lng": 191.609,
+   "name": "Diagram: Feline - Basic (Underground)"
   },
   {
    "id": "m00678",
@@ -6060,7 +6068,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 212.688,
-   "lng": 113.969
+   "lng": 113.969,
+   "name": "Diagram: Feline - Enhanced"
   },
   {
    "id": "m00679",
@@ -6068,7 +6077,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 166.359,
-   "lng": 99.516
+   "lng": 99.516,
+   "name": "Diagram: Feline - Superior"
   },
   {
    "id": "m00680",
@@ -6076,7 +6086,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 178.547,
-   "lng": 106.328
+   "lng": 106.328,
+   "name": "Diagram: Feline - Basic"
   },
   {
    "id": "m00681",
@@ -6084,7 +6095,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 92.859,
-   "lng": 155.953
+   "lng": 155.953,
+   "name": "Diagram: Feline - Enhanced (Underground)"
   },
   {
    "id": "m00682",
@@ -6092,7 +6104,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 237.984,
-   "lng": 105.422
+   "lng": 105.422,
+   "name": "Diagram: Feline - Superior (Underground)"
   },
   {
    "id": "m00683",
@@ -6100,7 +6113,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 151.093,
-   "lng": 170.312
+   "lng": 170.312,
+   "name": "Diagram: Feline - Enhanced (Underground)"
   },
   {
    "id": "m00684",
@@ -6108,7 +6122,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 156.047,
-   "lng": 152.828
+   "lng": 152.828,
+   "name": "Diagram: Griffin - Enhanced"
   },
   {
    "id": "m00685",
@@ -6116,7 +6131,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 149.938,
-   "lng": 75.813
+   "lng": 75.813,
+   "name": "Diagram: Griffin - Enhanced"
   },
   {
    "id": "m00686",
@@ -6124,7 +6140,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 23.656,
-   "lng": 78.094
+   "lng": 78.094,
+   "name": "Diagram: Griffin - Enhanced"
   },
   {
    "id": "m00687",
@@ -6132,7 +6149,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 153.094,
-   "lng": 46.281
+   "lng": 46.281,
+   "name": "Diagram: Griffin - Basic (Underground)"
   },
   {
    "id": "m00688",
@@ -6140,7 +6158,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 45.656,
-   "lng": 165.313
+   "lng": 165.313,
+   "name": "Diagram: Griffin - Enhanced (Underground)"
   },
   {
    "id": "m00689",
@@ -6148,7 +6167,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 160.063,
-   "lng": 127.094
+   "lng": 127.094,
+   "name": "Diagram: Griffin - Basic"
   },
   {
    "id": "m00690",
@@ -6156,7 +6176,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 78.516,
-   "lng": 16.875
+   "lng": 16.875,
+   "name": "Diagram: Griffin - Enhanced"
   },
   {
    "id": "m00691",
@@ -6164,7 +6185,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 107.375,
-   "lng": 84.438
+   "lng": 84.438,
+   "name": "Diagram: Griffin - Enhanced"
   },
   {
    "id": "m00692",
@@ -6172,7 +6194,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 43.828,
-   "lng": 107.953
+   "lng": 107.953,
+   "name": "Diagram: Ursine - Mastercrafted"
   },
   {
    "id": "m00693",
@@ -6180,7 +6203,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 53.0,
-   "lng": 130.547
+   "lng": 130.547,
+   "name": "Diagram: Ursine - Superior* (Underground)"
   },
   {
    "id": "m00694",
@@ -6188,7 +6212,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 116.344,
-   "lng": 45.563
+   "lng": 45.563,
+   "name": "Diagram: Ursine - Mastercrafted (Underground)"
   },
   {
    "id": "m00695",
@@ -6202,7 +6227,8 @@
    ],
    "monsters": [
     "Earth Elemental"
-   ]
+   ],
+   "name": "Diagram: Ursine - Superior"
   },
   {
    "id": "m00696",
@@ -6210,7 +6236,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 39.219,
-   "lng": 71.719
+   "lng": 71.719,
+   "name": "Diagram: Wolven - Enhanced"
   },
   {
    "id": "m00697",
@@ -6218,7 +6245,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 36.688,
-   "lng": 53.203
+   "lng": 53.203,
+   "name": "Diagram: Wolven - Mastercrafted"
   },
   {
    "id": "m00698",
@@ -6226,7 +6254,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 110.813,
-   "lng": 179.125
+   "lng": 179.125,
+   "name": "Diagram: Wolven - Enhanced (Underground)"
   },
   {
    "id": "m00699",
@@ -6234,7 +6263,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 107.094,
-   "lng": 73.391
+   "lng": 73.391,
+   "name": "Diagram: Wolven - Enhanced (Underground)"
   },
   {
    "id": "m00700",
@@ -6242,7 +6272,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 50.953,
-   "lng": 182.453
+   "lng": 182.453,
+   "name": "Diagram: Wolven - Mastercrafted"
   },
   {
    "id": "m00701",
@@ -6250,7 +6281,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 46.797,
-   "lng": 24.547
+   "lng": 24.547,
+   "name": "Diagram: Wolven - Mastercrafted"
   },
   {
    "id": "m00702",
@@ -6258,7 +6290,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 225.359,
-   "lng": 95.906
+   "lng": 95.906,
+   "name": "Diagram: Feline - Basic (Underground)"
   },
   {
    "id": "m00703",
@@ -6266,7 +6299,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 73.047,
-   "lng": 121.813
+   "lng": 121.813,
+   "name": "Diagram: Feline - Superior"
   },
   {
    "id": "m00704",
@@ -6274,7 +6308,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 79.531,
-   "lng": 137.203
+   "lng": 137.203,
+   "name": "Diagram: Griffin - Basic (Underground)"
   },
   {
    "id": "m00705",
@@ -6282,7 +6317,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 24.25,
-   "lng": 150.5
+   "lng": 150.5,
+   "name": "Diagram: Ursine - Mastercrafted"
   },
   {
    "id": "m00706",
@@ -6290,7 +6326,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 141.453,
-   "lng": 119.125
+   "lng": 119.125,
+   "name": "Diagram: Ursine - Superior (Underground)"
   },
   {
    "id": "m00707",
@@ -7376,7 +7413,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 207.875,
-   "lng": 103.062
+   "lng": 103.062,
+   "name": "Races: The Great Erasmus Vegelbud Memorial Derby"
   },
   {
    "id": "m00834",
@@ -7384,7 +7422,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 217.531,
-   "lng": 133.469
+   "lng": 133.469,
+   "name": "Races: The Great Erasmus Vegelbud Memorial Derby"
   },
   {
    "id": "m00835",
@@ -7392,7 +7431,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 104.562,
-   "lng": 79.312
+   "lng": 79.312,
+   "name": "Races: Crow's Perch"
   },
   {
    "id": "m00836",
@@ -7400,7 +7440,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 239.468,
-   "lng": 213.281
+   "lng": 213.281,
+   "name": "Races: Swift as the Western Winds"
   },
   {
    "id": "m00837",
@@ -7408,7 +7449,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 209.062,
-   "lng": 103.859
+   "lng": 103.859,
+   "name": "Fists of Fury: Novigrad"
   },
   {
    "id": "m00838",
@@ -7416,7 +7458,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 194.438,
-   "lng": 97.547
+   "lng": 97.547,
+   "name": "Fists of Fury: Novigrad"
   },
   {
    "id": "m00839",
@@ -7424,7 +7467,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 206.422,
-   "lng": 97.141
+   "lng": 97.141,
+   "name": "Fists of Fury: Novigrad"
   },
   {
    "id": "m00840",
@@ -7432,7 +7476,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 208.016,
-   "lng": 113.25
+   "lng": 113.25,
+   "name": "Fists of Fury: Novigrad"
   },
   {
    "id": "m00841",
@@ -7440,7 +7485,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 99.328,
-   "lng": 110.015
+   "lng": 110.015,
+   "name": "Fists of Fury: Velen"
   },
   {
    "id": "m00842",
@@ -7448,7 +7494,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 128.203,
-   "lng": 96.078
+   "lng": 96.078,
+   "name": "Fists of Fury: Velen"
   },
   {
    "id": "m00843",
@@ -7456,7 +7503,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 106.906,
-   "lng": 53.156
+   "lng": 53.156,
+   "name": "Fists of Fury: Velen"
   },
   {
    "id": "m00844",
@@ -7464,7 +7512,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 239.453,
-   "lng": 214.969
+   "lng": 214.969,
+   "name": "Enchanting: Start-up Costs"
   },
   {
    "id": "m00845",
@@ -7472,7 +7521,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 239.453,
-   "lng": 215.169
+   "lng": 215.169,
+   "name": "Enchanting: Quality Has Its Price"
   },
   {
    "id": "m00846",
@@ -7480,7 +7530,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 239.453,
-   "lng": 215.369
+   "lng": 215.369,
+   "name": "Enchanting: Mastery Demands Sacrifice"
   },
   {
    "id": "m00847",
@@ -7488,7 +7539,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 160.437,
-   "lng": 166.187
+   "lng": 166.187,
+   "name": "Treasure Hunt: A Dark Legacy"
   },
   {
    "id": "m00848",
@@ -7496,7 +7548,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 239.468,
-   "lng": 213.515
+   "lng": 213.515,
+   "name": "Treasure Hunt: From Ofier's Distant Shores"
   },
   {
    "id": "m00849",
@@ -7531,7 +7584,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 107.391,
-   "lng": 55.188
+   "lng": 55.188,
+   "name": "Scavenger Hunt: Cat School Gear Upgrade Diagrams - Part 1"
   },
   {
    "id": "m00853",
@@ -7539,7 +7593,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 190.109,
-   "lng": 94.0
+   "lng": 94.0,
+   "name": "Scavenger Hunt: Cat School Gear Upgrade Diagrams"
   },
   {
    "id": "m00854",
@@ -7547,7 +7602,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 106.234,
-   "lng": 52.656
+   "lng": 52.656,
+   "name": "Scavenger Hunt: Cat School Gear Upgrade Diagrams - Part 2"
   },
   {
    "id": "m00855",
@@ -7555,7 +7611,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 103.969,
-   "lng": 77.094
+   "lng": 77.094,
+   "name": "Scavenger Hunt: Cat School Gear Upgrade Diagrams - Part 3"
   },
   {
    "id": "m00856",
@@ -7563,7 +7620,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 103.156,
-   "lng": 109.125
+   "lng": 109.125,
+   "name": "Scavenger Hunt: Cat School Gear Upgrade Diagrams - Part 4"
   },
   {
    "id": "m00857",
@@ -7571,7 +7629,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 82.156,
-   "lng": 40.625
+   "lng": 40.625,
+   "name": "Scavenger Hunt: Griffin School Gear Upgrade Diagrams - Part 1"
   },
   {
    "id": "m00858",
@@ -7579,7 +7638,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 82.156,
-   "lng": 40.825
+   "lng": 40.825,
+   "name": "Scavenger Hunt: Griffin School Gear Upgrade Diagrams - Part 2"
   },
   {
    "id": "m00859",
@@ -7587,7 +7647,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 208.547,
-   "lng": 101.063
+   "lng": 101.063,
+   "name": "Scavenger Hunt: Griffin School Gear Upgrade Diagrams - Part 3"
   },
   {
    "id": "m00860",
@@ -7595,7 +7656,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 197.062,
-   "lng": 99.231
+   "lng": 99.231,
+   "name": "Scavenger Hunt: Griffin School Gear Upgrade Diagrams - Part 4"
   },
   {
    "id": "m00861",
@@ -7603,7 +7665,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 197.062,
-   "lng": 99.431
+   "lng": 99.431,
+   "name": "Scavenger Hunt: Wolf School Gear Upgrade Diagrams - Part 1"
   },
   {
    "id": "m00862",
@@ -7611,7 +7674,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 103.156,
-   "lng": 109.325
+   "lng": 109.325,
+   "name": "Scavenger Hunt: Wolf School Gear Upgrade Diagrams - Part 2"
   },
   {
    "id": "m00863",
@@ -7619,7 +7683,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 208.547,
-   "lng": 101.263
+   "lng": 101.263,
+   "name": "Scavenger Hunt: Wolf School Gear Upgrade Diagrams - Part 4"
   },
   {
    "id": "m00864",
@@ -7627,7 +7692,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 197.062,
-   "lng": 99.631
+   "lng": 99.631,
+   "name": "Scavenger Hunt: Wolf School Gear Upgrade Diagrams - Part 5"
   },
   {
    "id": "m00865",
@@ -10735,7 +10801,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 64.703,
-   "lng": 141.359
+   "lng": 141.359,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01238",
@@ -10743,7 +10810,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 207.219,
-   "lng": 84.766
+   "lng": 84.766,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01239",
@@ -10751,7 +10819,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 191.391,
-   "lng": 134.0
+   "lng": 134.0,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01240",
@@ -10759,7 +10828,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 232.141,
-   "lng": 84.016
+   "lng": 84.016,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01241",
@@ -10767,7 +10837,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 198.641,
-   "lng": 114.469
+   "lng": 114.469,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01242",
@@ -10775,7 +10846,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 53.375,
-   "lng": 67.188
+   "lng": 67.188,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01243",
@@ -10783,7 +10855,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 151.344,
-   "lng": 142.0
+   "lng": 142.0,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01244",
@@ -10791,7 +10864,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 146.0,
-   "lng": 157.188
+   "lng": 157.188,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01245",
@@ -10799,7 +10873,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 97.531,
-   "lng": 18.719
+   "lng": 18.719,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01246",
@@ -10807,7 +10882,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 98.313,
-   "lng": 17.094
+   "lng": 17.094,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01247",
@@ -10815,7 +10891,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 83.188,
-   "lng": 95.531
+   "lng": 95.531,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01248",
@@ -10823,7 +10900,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 67.75,
-   "lng": 99.719
+   "lng": 99.719,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01249",
@@ -10831,7 +10909,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 50.344,
-   "lng": 99.531
+   "lng": 99.531,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01250",
@@ -10839,7 +10918,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 39.344,
-   "lng": 72.625
+   "lng": 72.625,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01251",
@@ -10847,7 +10927,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 43.125,
-   "lng": 106.063
+   "lng": 106.063,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01252",
@@ -10855,7 +10936,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 43.563,
-   "lng": 110.719
+   "lng": 110.719,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01253",
@@ -10863,7 +10945,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 40.781,
-   "lng": 111.594
+   "lng": 111.594,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01254",
@@ -10871,7 +10954,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 39.875,
-   "lng": 72.188
+   "lng": 72.188,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01255",
@@ -10879,7 +10963,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 38.781,
-   "lng": 72.25
+   "lng": 72.25,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01256",
@@ -10887,7 +10972,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 115.125,
-   "lng": 154.75
+   "lng": 154.75,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01257",
@@ -10895,7 +10981,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 158.063,
-   "lng": 94.75
+   "lng": 94.75,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01258",
@@ -10903,7 +10990,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 220.625,
-   "lng": 99.563
+   "lng": 99.563,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01259",
@@ -10911,7 +10999,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 203.0,
-   "lng": 98.375
+   "lng": 98.375,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01260",
@@ -10919,7 +11008,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 38.063,
-   "lng": 124.5
+   "lng": 124.5,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m01261",
@@ -10927,7 +11017,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 151.125,
-   "lng": 163.938
+   "lng": 163.938,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m01262",
@@ -10935,7 +11026,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 151.875,
-   "lng": 165.313
+   "lng": 165.313,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m01263",
@@ -10943,7 +11035,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 149.297,
-   "lng": 164.859
+   "lng": 164.859,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m01264",
@@ -10951,7 +11044,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 208.031,
-   "lng": 120.156
+   "lng": 120.156,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01265",
@@ -10959,7 +11053,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 97.969,
-   "lng": 16.953
+   "lng": 16.953,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01266",
@@ -10967,7 +11062,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 50.031,
-   "lng": 25.656
+   "lng": 25.656,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01267",
@@ -10975,7 +11071,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 146.281,
-   "lng": 168.781
+   "lng": 168.781,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01268",
@@ -10983,7 +11080,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 238.906,
-   "lng": 205.156
+   "lng": 205.156,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01269",
@@ -10991,7 +11089,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 242.906,
-   "lng": 208.0
+   "lng": 208.0,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01270",
@@ -10999,7 +11098,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 159.734,
-   "lng": 98.563
+   "lng": 98.563,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01271",
@@ -11007,7 +11107,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 156.125,
-   "lng": 97.047
+   "lng": 97.047,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01272",
@@ -11015,7 +11116,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 160.578,
-   "lng": 100.063
+   "lng": 100.063,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01273",
@@ -11023,7 +11125,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 226.531,
-   "lng": 90.656
+   "lng": 90.656,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m01274",
@@ -11031,7 +11134,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 34.703,
-   "lng": 122.281
+   "lng": 122.281,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01275",
@@ -11039,7 +11143,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 54.531,
-   "lng": 92.0
+   "lng": 92.0,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01276",
@@ -11047,7 +11152,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 96.281,
-   "lng": 26.375
+   "lng": 26.375,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01277",
@@ -11055,7 +11161,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 111.25,
-   "lng": 99.156
+   "lng": 99.156,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01278",
@@ -11063,7 +11170,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 101.313,
-   "lng": 196.906
+   "lng": 196.906,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01279",
@@ -11071,7 +11179,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 177.125,
-   "lng": 124.172
+   "lng": 124.172,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01280",
@@ -11079,7 +11188,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 176.828,
-   "lng": 124.594
+   "lng": 124.594,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01281",
@@ -11087,7 +11197,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 50.016,
-   "lng": 32.578
+   "lng": 32.578,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01282",
@@ -11095,7 +11206,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 123.859,
-   "lng": 173.734
+   "lng": 173.734,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01283",
@@ -11103,7 +11215,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 42.484,
-   "lng": 81.016
+   "lng": 81.016,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01284",
@@ -11111,7 +11224,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 159.141,
-   "lng": 92.531
+   "lng": 92.531,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01285",
@@ -11119,7 +11233,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 159.141,
-   "lng": 92.531
+   "lng": 92.531,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01286",
@@ -11127,7 +11242,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 37.813,
-   "lng": 218.344
+   "lng": 218.344,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01287",
@@ -11135,7 +11251,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 146.266,
-   "lng": 158.922
+   "lng": 158.922,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01288",
@@ -11143,7 +11260,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 30.078,
-   "lng": 194.25
+   "lng": 194.25,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m01289",
@@ -11151,7 +11269,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 54.656,
-   "lng": 156.594
+   "lng": 156.594,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m01290",
@@ -11159,7 +11278,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 50.5,
-   "lng": 46.781
+   "lng": 46.781,
+   "name": "Underwater Treasure* (Underground)"
   },
   {
    "id": "m01291",
@@ -11167,7 +11287,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 40.313,
-   "lng": 42.844
+   "lng": 42.844,
+   "name": "Underwater Treasure* (Underground)"
   },
   {
    "id": "m01292",
@@ -11175,7 +11296,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 45.672,
-   "lng": 38.953
+   "lng": 38.953,
+   "name": "Underwater Treasure* (Underground)"
   },
   {
    "id": "m01293",
@@ -11183,7 +11305,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 55.25,
-   "lng": 41.188
+   "lng": 41.188,
+   "name": "Underwater Treasure* (Underground)"
   },
   {
    "id": "m01294",
@@ -11191,7 +11314,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 91.563,
-   "lng": 149.5
+   "lng": 149.5,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m01295",
@@ -11199,7 +11323,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 91.375,
-   "lng": 149.703
+   "lng": 149.703,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m01296",
@@ -11207,7 +11332,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 89.844,
-   "lng": 150.125
+   "lng": 150.125,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m01297",
@@ -11215,7 +11341,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 145.172,
-   "lng": 108.625
+   "lng": 108.625,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m01298",
@@ -11223,7 +11350,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 144.563,
-   "lng": 110.125
+   "lng": 110.125,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m01299",
@@ -11231,7 +11359,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 143.547,
-   "lng": 110.484
+   "lng": 110.484,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m01300",
@@ -11239,7 +11368,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 238.844,
-   "lng": 76.656
+   "lng": 76.656,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01301",
@@ -11247,7 +11377,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 140.781,
-   "lng": 112.344
+   "lng": 112.344,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m01302",
@@ -12150,7 +12281,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": -72.5,
-   "lng": -17.0
+   "lng": -17.0,
+   "name": "Diagram: Serpentine - Basic"
   },
   {
    "id": "m01414",
@@ -12158,7 +12290,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": -32.953,
-   "lng": -95.142
+   "lng": -95.142,
+   "name": "Diagram: Serpentine - Basic (Underground)"
   },
   {
    "id": "m01415",
@@ -12702,7 +12835,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -50.064,
-   "lng": -108.193
+   "lng": -108.193,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01481",
@@ -12710,7 +12844,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -61.08,
-   "lng": -94.878
+   "lng": -94.878,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01482",
@@ -12718,7 +12853,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -59.467,
-   "lng": -99.8
+   "lng": -99.8,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01483",
@@ -12726,7 +12862,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -75.984,
-   "lng": 6.108
+   "lng": 6.108,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01484",
@@ -12734,7 +12871,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -78.639,
-   "lng": -77.783
+   "lng": -77.783,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m01485",
@@ -12742,7 +12880,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -79.545,
-   "lng": -83.408
+   "lng": -83.408,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m01486",
@@ -12750,7 +12889,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -77.059,
-   "lng": -70.093
+   "lng": -70.093,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m01487",
@@ -12838,7 +12978,8 @@
    "category": "Alchemy supplies",
    "key": "alchemy",
    "lat": -19.705,
-   "lng": 17.314
+   "lng": 17.314,
+   "name": "Alchemy Supplies - Gremist"
   },
   {
    "id": "m01495",
@@ -13493,7 +13634,8 @@
    "category": "Entrance",
    "key": "entrance",
    "lat": -18.813,
-   "lng": 108.677
+   "lng": 108.677,
+   "name": "Underwater Cave"
   },
   {
    "id": "m01572",
@@ -15154,7 +15296,8 @@
    "category": "Hidden treasure",
    "key": "hidden",
    "lat": -56.206,
-   "lng": -112.741
+   "lng": -112.741,
+   "name": "Treasure Hunt: Ruins, Hidden Treasure, You Know..."
   },
   {
    "id": "m01752",
@@ -16148,7 +16291,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": -77.147,
-   "lng": 58.162
+   "lng": 58.162,
+   "name": "Diagram: Feline - Mastercrafted (Underground)"
   },
   {
    "id": "m01866",
@@ -16156,7 +16300,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": -12.297,
-   "lng": 0.769
+   "lng": 0.769,
+   "name": "Diagram: Feline - Mastercrafted"
   },
   {
    "id": "m01867",
@@ -16164,7 +16309,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": -50.0,
-   "lng": -34.5
+   "lng": -34.5,
+   "name": "Diagram: Griffin - Mastercrafted"
   },
   {
    "id": "m01868",
@@ -16172,7 +16318,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": -70.5,
-   "lng": -8.6
+   "lng": -8.6,
+   "name": "Diagram: Griffin - Superior (Underground)"
   },
   {
    "id": "m01869",
@@ -16180,7 +16327,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": -40.112,
-   "lng": -14.546
+   "lng": -14.546,
+   "name": "Diagram: Griffin - Mastercrafted"
   },
   {
    "id": "m01870",
@@ -16188,7 +16336,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 54.5,
-   "lng": 32.0
+   "lng": 32.0,
+   "name": "Diagram: Griffin - Superior"
   },
   {
    "id": "m01871",
@@ -16196,7 +16345,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": -56.462,
-   "lng": 19.753
+   "lng": 19.753,
+   "name": "Diagram: Ursine - Enhanced (Underground)"
   },
   {
    "id": "m01872",
@@ -16204,7 +16354,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": -57.404,
-   "lng": -49.349
+   "lng": -49.349,
+   "name": "Diagram: Ursine - Enhanced (Underground)"
   },
   {
    "id": "m01873",
@@ -16212,7 +16363,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 17.8,
-   "lng": -123.5
+   "lng": -123.5,
+   "name": "Diagram: Ursine - Basic (Underground)"
   },
   {
    "id": "m01874",
@@ -16220,7 +16372,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": -1.274,
-   "lng": -11.931
+   "lng": -11.931,
+   "name": "Diagram: Ursine - Enhanced"
   },
   {
    "id": "m01875",
@@ -16228,7 +16381,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 5.5,
-   "lng": -17.0
+   "lng": -17.0,
+   "name": "Diagram: Ursine - Basic"
   },
   {
    "id": "m01876",
@@ -16236,7 +16390,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": -6.665,
-   "lng": 5.581
+   "lng": 5.581,
+   "name": "Diagram: Ursine - Enhanced (Underground)"
   },
   {
    "id": "m01877",
@@ -16244,7 +16399,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": -58.344,
-   "lng": -2.549
+   "lng": -2.549,
+   "name": "Diagram: Ursine - Basic"
   },
   {
    "id": "m01878",
@@ -16252,7 +16408,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": -11.501,
-   "lng": -100.129
+   "lng": -100.129,
+   "name": "Diagram: Ursine - Enhanced"
   },
   {
    "id": "m01879",
@@ -16260,7 +16417,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": -45.935,
-   "lng": -102.656
+   "lng": -102.656,
+   "name": "Diagram: Ursine - Enhanced"
   },
   {
    "id": "m01880",
@@ -16268,7 +16426,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": -59.221,
-   "lng": -23.73
+   "lng": -23.73,
+   "name": "Diagram: Wolven - Superior"
   },
   {
    "id": "m01881",
@@ -16276,7 +16435,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": -58.043,
-   "lng": -107.886
+   "lng": -107.886,
+   "name": "Diagram: Wolven - Mastercrafted"
   },
   {
    "id": "m01882",
@@ -16284,7 +16444,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": -37.44,
-   "lng": -21.907
+   "lng": -21.907,
+   "name": "Diagram: Wolven - Mastercrafted"
   },
   {
    "id": "m01883",
@@ -16292,7 +16453,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": -46.119,
-   "lng": -57.437
+   "lng": -57.437,
+   "name": "Diagram: Wolven - Superior (Underground)"
   },
   {
    "id": "m01884",
@@ -16300,7 +16462,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": -27.722,
-   "lng": 73.894
+   "lng": 73.894,
+   "name": "Diagram: Wolven - Superior"
   },
   {
    "id": "m01885",
@@ -16308,7 +16471,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 22.634,
-   "lng": -120.85
+   "lng": -120.85,
+   "name": "Diagram: Wolven - Mastercrafted"
   },
   {
    "id": "m01886",
@@ -16316,7 +16480,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": -78.039,
-   "lng": 68.049
+   "lng": 68.049,
+   "name": "Diagram: Feline - Mastercrafted (Underground)"
   },
   {
    "id": "m01887",
@@ -16324,7 +16489,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": -22.0,
-   "lng": 31.0
+   "lng": 31.0,
+   "name": "Diagram: Griffin - Mastercrafted"
   },
   {
    "id": "m01888",
@@ -16332,7 +16498,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 8.559,
-   "lng": 13.733
+   "lng": 13.733,
+   "name": "Diagram: Griffin - Superior"
   },
   {
    "id": "m01889",
@@ -16340,7 +16507,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 54.021,
-   "lng": 38.54
+   "lng": 38.54,
+   "name": "Diagram: Ursine - Basic (Underground)"
   },
   {
    "id": "m01890",
@@ -16846,7 +17014,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": -32.583,
-   "lng": -27.443
+   "lng": -27.443,
+   "name": "The Heroes' Pursuits: Fayrlund"
   },
   {
    "id": "m01948",
@@ -16854,7 +17023,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": -28.767,
-   "lng": 96.811
+   "lng": 96.811,
+   "name": "The Heroes' Pursuits: For the Goddess' Glory!"
   },
   {
    "id": "m01949",
@@ -16862,7 +17032,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": -40.946,
-   "lng": -4.13
+   "lng": -4.13,
+   "name": "The Heroes' Pursuits: Fyresdal"
   },
   {
    "id": "m01950",
@@ -16870,7 +17041,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": -27.683,
-   "lng": -25.751
+   "lng": -25.751,
+   "name": "The Heroes' Pursuits: Kaer Trolde"
   },
   {
    "id": "m01951",
@@ -16878,7 +17050,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": -6.882,
-   "lng": -34.409
+   "lng": -34.409,
+   "name": "Gwent: Skellige Style"
   },
   {
    "id": "m01952",
@@ -16886,7 +17059,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 30.996,
-   "lng": -99.755
+   "lng": -99.755,
+   "name": "Fists of Fury: Champion of Champions"
   },
   {
    "id": "m01953",
@@ -16894,7 +17068,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": -6.882,
-   "lng": -34.782
+   "lng": -34.782,
+   "name": "Fists of Fury: Skellige"
   },
   {
    "id": "m01954",
@@ -16902,7 +17077,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": -4.127,
-   "lng": -35.42
+   "lng": -35.42,
+   "name": "Fists of Fury: Skellige"
   },
   {
    "id": "m01955",
@@ -16910,7 +17086,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": -42.505,
-   "lng": -64.951
+   "lng": -64.951,
+   "name": "Fists of Fury: Skellige"
   },
   {
    "id": "m01956",
@@ -16918,7 +17095,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 2.746,
-   "lng": -39.88
+   "lng": -39.88,
+   "name": "Scavenger Hunt: Bear School Gear Upgrade Diagrams - Part 1"
   },
   {
    "id": "m01957",
@@ -16926,7 +17104,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 2.746,
-   "lng": -39.68
+   "lng": -39.68,
+   "name": "Scavenger Hunt: Bear School Gear Upgrade Diagrams - Part 2"
   },
   {
    "id": "m01958",
@@ -16934,7 +17113,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 2.746,
-   "lng": -39.48
+   "lng": -39.48,
+   "name": "Scavenger Hunt: Bear School Gear Upgrade Diagrams - Part 3"
   },
   {
    "id": "m01959",
@@ -16942,7 +17122,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 2.746,
-   "lng": -39.28
+   "lng": -39.28,
+   "name": "Scavenger Hunt: Bear School Gear Upgrade Diagrams - Part 4"
   },
   {
    "id": "m01960",
@@ -16950,7 +17131,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 2.746,
-   "lng": -39.08
+   "lng": -39.08,
+   "name": "Scavenger Hunt: Wolf School Gear Upgrade Diagrams - Part 3"
   },
   {
    "id": "m01961",
@@ -16958,7 +17140,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 2.746,
-   "lng": -38.88
+   "lng": -38.88,
+   "name": "Scavenger Hunt: Wolf School Gear Upgrade Diagrams - Part 6"
   },
   {
    "id": "m01962",
@@ -19433,7 +19616,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -0.264,
-   "lng": 82.266
+   "lng": 82.266,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02256",
@@ -19441,7 +19625,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -18.459,
-   "lng": 109.336
+   "lng": 109.336,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m02257",
@@ -19449,7 +19634,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -6.359,
-   "lng": 97.69
+   "lng": 97.69,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02258",
@@ -19457,7 +19643,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -2.153,
-   "lng": -37.947
+   "lng": -37.947,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02259",
@@ -19465,7 +19652,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -3.031,
-   "lng": -38.101
+   "lng": -38.101,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02260",
@@ -19473,7 +19661,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -76.916,
-   "lng": 35.068
+   "lng": 35.068,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02261",
@@ -19481,7 +19670,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -10.79,
-   "lng": 22.368
+   "lng": 22.368,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02262",
@@ -19489,7 +19679,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 6.883,
-   "lng": 16.501
+   "lng": 16.501,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02263",
@@ -19497,7 +19688,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 8.016,
-   "lng": 17.358
+   "lng": 17.358,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02264",
@@ -19505,7 +19697,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -56.146,
-   "lng": 21.533
+   "lng": 21.533,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m02265",
@@ -19513,7 +19706,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 53.697,
-   "lng": -86.748
+   "lng": -86.748,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02266",
@@ -19521,7 +19715,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 48.283,
-   "lng": 63.545
+   "lng": 63.545,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02267",
@@ -19529,7 +19724,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 7.188,
-   "lng": 56.294
+   "lng": 56.294,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02268",
@@ -19537,7 +19733,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -23.685,
-   "lng": 102.568
+   "lng": 102.568,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02269",
@@ -19545,7 +19742,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -41.443,
-   "lng": 95.361
+   "lng": 95.361,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02270",
@@ -19553,7 +19751,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -41.096,
-   "lng": 96.13
+   "lng": 96.13,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02271",
@@ -19561,7 +19760,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -30.449,
-   "lng": -70.796
+   "lng": -70.796,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02272",
@@ -19569,7 +19769,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -34.832,
-   "lng": -56.162
+   "lng": -56.162,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02273",
@@ -19577,7 +19778,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -60.098,
-   "lng": 4.724
+   "lng": 4.724,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02274",
@@ -19585,7 +19787,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -59.423,
-   "lng": 11.909
+   "lng": 11.909,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02275",
@@ -19593,7 +19796,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -24.607,
-   "lng": -37.266
+   "lng": -37.266,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02276",
@@ -19601,7 +19805,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -39.283,
-   "lng": -30.212
+   "lng": -30.212,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02277",
@@ -19609,7 +19814,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -49.196,
-   "lng": -13.228
+   "lng": -13.228,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02278",
@@ -19617,7 +19823,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -44.292,
-   "lng": -17.468
+   "lng": -17.468,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02279",
@@ -19625,7 +19832,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -59.889,
-   "lng": 4.702
+   "lng": 4.702,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02280",
@@ -19633,7 +19841,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -11.803,
-   "lng": 25.686
+   "lng": 25.686,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02281",
@@ -19641,7 +19850,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -7.45,
-   "lng": 20.303
+   "lng": 20.303,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02282",
@@ -19649,7 +19859,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -5.31,
-   "lng": 18.765
+   "lng": 18.765,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02283",
@@ -19657,7 +19868,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -0.923,
-   "lng": 17.798
+   "lng": 17.798,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02284",
@@ -19665,7 +19877,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 1.099,
-   "lng": 16.875
+   "lng": 16.875,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02285",
@@ -19673,7 +19886,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 8.32,
-   "lng": 17.666
+   "lng": 17.666,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02286",
@@ -19681,7 +19895,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -71.815,
-   "lng": 1.033
+   "lng": 1.033,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02287",
@@ -19689,7 +19904,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -19.58,
-   "lng": 77.849
+   "lng": 77.849,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02288",
@@ -19697,7 +19913,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 46.377,
-   "lng": 26.587
+   "lng": 26.587,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02289",
@@ -19705,7 +19922,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 57.728,
-   "lng": -5.493
+   "lng": -5.493,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02290",
@@ -19713,7 +19931,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 52.025,
-   "lng": -57.327
+   "lng": -57.327,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02291",
@@ -19721,7 +19940,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 53.107,
-   "lng": -75.762
+   "lng": -75.762,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02292",
@@ -19729,7 +19949,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -50.681,
-   "lng": -111.357
+   "lng": -111.357,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02293",
@@ -19737,7 +19958,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -40.781,
-   "lng": -130.276
+   "lng": -130.276,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02294",
@@ -19745,7 +19967,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 51.44,
-   "lng": 34.497
+   "lng": 34.497,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m02295",
@@ -19753,7 +19976,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 49.167,
-   "lng": 33.464
+   "lng": 33.464,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m02296",
@@ -19761,7 +19985,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -62.714,
-   "lng": -126.519
+   "lng": -126.519,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m02297",
@@ -19769,7 +19994,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -63.627,
-   "lng": -126.431
+   "lng": -126.431,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m02298",
@@ -19777,7 +20003,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -61.544,
-   "lng": -130.671
+   "lng": -130.671,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m02299",
@@ -19785,7 +20012,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": -64.652,
-   "lng": -124.058
+   "lng": -124.058,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m02300",
@@ -20009,7 +20237,8 @@
    "category": "Armourer's table",
    "key": "armourerstable",
    "lat": 98.203,
-   "lng": 43.688
+   "lng": 43.688,
+   "name": "Armorer's Table (Underground)"
   },
   {
    "id": "m02328",
@@ -21158,7 +21387,8 @@
    "category": "Gwentquest",
    "key": "gwentquest",
    "lat": 74.6,
-   "lng": 75.5
+   "lng": 75.5,
+   "name": "Gwent: To Everything - Turn, Turn, Tournament!"
   },
   {
    "id": "m02470",
@@ -21494,7 +21724,8 @@
    "category": "Child",
    "key": "kid",
    "lat": 77.156,
-   "lng": 103.594
+   "lng": 103.594,
+   "name": "Knight Errant in Distress"
   },
   {
    "id": "m02512",
@@ -21502,7 +21733,8 @@
    "category": "Child",
    "key": "kid",
    "lat": 97.813,
-   "lng": 49.516
+   "lng": 49.516,
+   "name": "Knight Errant in Distress"
   },
   {
    "id": "m02513",
@@ -21510,7 +21742,8 @@
    "category": "Child",
    "key": "kid",
    "lat": 38.203,
-   "lng": 54.75
+   "lng": 54.75,
+   "name": "Knight Errant in Distress"
   },
   {
    "id": "m02514",
@@ -21873,7 +22106,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 113.609,
-   "lng": 81.078
+   "lng": 81.078,
+   "name": "Diagram: Feline - Grandmaster"
   },
   {
    "id": "m02558",
@@ -21881,7 +22115,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 107.422,
-   "lng": 77.0
+   "lng": 77.0,
+   "name": "Diagram: Feline - Grandmaster"
   },
   {
    "id": "m02559",
@@ -21889,7 +22124,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 116.781,
-   "lng": 71.5
+   "lng": 71.5,
+   "name": "Diagram: Feline - Grandmaster"
   },
   {
    "id": "m02560",
@@ -21897,7 +22133,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 80.25,
-   "lng": 108.641
+   "lng": 108.641,
+   "name": "Diagram: Griffin - Grandmaster (Underground)"
   },
   {
    "id": "m02561",
@@ -21905,7 +22142,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 69.078,
-   "lng": 116.578
+   "lng": 116.578,
+   "name": "Diagram: Griffin - Grandmaster"
   },
   {
    "id": "m02562",
@@ -21913,7 +22151,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 43.656,
-   "lng": 96.25
+   "lng": 96.25,
+   "name": "Diagram: Manticore - Grandmaster"
   },
   {
    "id": "m02563",
@@ -21921,7 +22160,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 91.547,
-   "lng": 106.172
+   "lng": 106.172,
+   "name": "Diagram: Manticore - Grandmaster"
   },
   {
    "id": "m02564",
@@ -21929,7 +22169,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 50.703,
-   "lng": 50.938
+   "lng": 50.938,
+   "name": "Diagram: Manticore - Grandmaster (Underground)"
   },
   {
    "id": "m02565",
@@ -21937,7 +22178,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 69.984,
-   "lng": 42.813
+   "lng": 42.813,
+   "name": "Diagram: Manticore - Grandmaster"
   },
   {
    "id": "m02566",
@@ -21945,7 +22187,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 98.859,
-   "lng": 57.922
+   "lng": 57.922,
+   "name": "Diagram: Manticore - Grandmaster (Underground)"
   },
   {
    "id": "m02567",
@@ -21953,7 +22196,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 65.953,
-   "lng": 91.953
+   "lng": 91.953,
+   "name": "Diagram: Ursine - Grandmaster (Underground)"
   },
   {
    "id": "m02568",
@@ -21961,7 +22205,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 71.453,
-   "lng": 88.109
+   "lng": 88.109,
+   "name": "Diagram: Ursine - Grandmaster (Underground)"
   },
   {
    "id": "m02569",
@@ -21969,7 +22214,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 48.891,
-   "lng": 101.328
+   "lng": 101.328,
+   "name": "Diagram: Wolven - Grandmaster (Underground)"
   },
   {
    "id": "m02570",
@@ -21977,7 +22223,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 48.797,
-   "lng": 100.172
+   "lng": 100.172,
+   "name": "Diagram: Wolven - Grandmaster (Underground)"
   },
   {
    "id": "m02571",
@@ -22302,7 +22549,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 47.312,
-   "lng": 63.203
+   "lng": 63.203,
+   "name": "Fists of Fury: Toussaint"
   },
   {
    "id": "m02609",
@@ -22310,7 +22558,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 58.875,
-   "lng": 65.5
+   "lng": 65.5,
+   "name": "Fists of Fury: Toussaint"
   },
   {
    "id": "m02610",
@@ -22318,7 +22567,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 51.922,
-   "lng": 67.813
+   "lng": 67.813,
+   "name": "Fists of Fury: Toussaint"
   },
   {
    "id": "m02611",
@@ -22326,7 +22576,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 93.75,
-   "lng": 65.906
+   "lng": 65.906,
+   "name": "Wine Wars: Coronata"
   },
   {
    "id": "m02612",
@@ -22334,7 +22585,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 74.6,
-   "lng": 76.0
+   "lng": 76.0,
+   "name": "Wine Wars: Belgaard"
   },
   {
    "id": "m02613",
@@ -22342,7 +22594,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 93.734,
-   "lng": 65.562
+   "lng": 65.562,
+   "name": "Wine Wars: Consorting"
   },
   {
    "id": "m02614",
@@ -22350,7 +22603,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 93.75,
-   "lng": 66.234
+   "lng": 66.234,
+   "name": "Wine Wars: Vermentino"
   },
   {
    "id": "m02615",
@@ -22358,7 +22612,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 91.094,
-   "lng": 86.703
+   "lng": 86.703,
+   "name": "Vintner's Contract: Dun Tynne Hillside"
   },
   {
    "id": "m02616",
@@ -22366,7 +22621,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 49.047,
-   "lng": 92.781
+   "lng": 92.781,
+   "name": "Vintner's Contract: Cleaning Those Hard-To-Reach Places"
   },
   {
    "id": "m02617",
@@ -22374,7 +22630,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 85.563,
-   "lng": 72.172
+   "lng": 72.172,
+   "name": "Vintner's Contract: Rivecalme Storehouse"
   },
   {
    "id": "m02618",
@@ -22382,7 +22639,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 79.64,
-   "lng": 53.656
+   "lng": 53.656,
+   "name": "Vintner's Contract: Chuchote Cave"
   },
   {
    "id": "m02619",
@@ -22390,7 +22648,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 56.265,
-   "lng": 44.343
+   "lng": 44.343,
+   "name": "Vintner's Contract: Griffin-in-the-Vines"
   },
   {
    "id": "m02620",
@@ -22398,7 +22657,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 94.609,
-   "lng": 50.297
+   "lng": 50.297,
+   "name": "Big Feet to Fill: The First Group"
   },
   {
    "id": "m02621",
@@ -22406,7 +22666,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 92.063,
-   "lng": 63.344
+   "lng": 63.344,
+   "name": "Big Feet to Fill: The Second Group"
   },
   {
    "id": "m02622",
@@ -22414,7 +22675,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 89.781,
-   "lng": 56.984
+   "lng": 56.984,
+   "name": "Big Feet to Fill: The Third Group"
   },
   {
    "id": "m02623",
@@ -22422,7 +22684,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 107.75,
-   "lng": 72.266
+   "lng": 72.266,
+   "name": "Big Feet to Fill: The Fourth Group"
   },
   {
    "id": "m02624",
@@ -22430,7 +22693,8 @@
    "category": "Side quest",
    "key": "sidequests",
    "lat": 101.484,
-   "lng": 61.531
+   "lng": 61.531,
+   "name": "Big Feet to Fill: The Fifth Group"
   },
   {
    "id": "m02625",
@@ -22868,7 +23132,8 @@
    "category": "Signal fire",
    "key": "signalfire",
    "lat": 97.563,
-   "lng": 44.672
+   "lng": 44.672,
+   "name": "Signal Fire (Underground)"
   },
   {
    "id": "m02674",
@@ -23268,7 +23533,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 51.375,
-   "lng": 84.938
+   "lng": 84.938,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02724",
@@ -23276,7 +23542,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 50.891,
-   "lng": 85.422
+   "lng": 85.422,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02725",
@@ -23284,7 +23551,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 50.781,
-   "lng": 85.703
+   "lng": 85.703,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02726",
@@ -23292,7 +23560,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 50.641,
-   "lng": 83.656
+   "lng": 83.656,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02727",
@@ -23300,7 +23569,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 50.875,
-   "lng": 83.891
+   "lng": 83.891,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02728",
@@ -23308,7 +23578,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 51.141,
-   "lng": 84.281
+   "lng": 84.281,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02729",
@@ -23316,7 +23587,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 87.75,
-   "lng": 41.156
+   "lng": 41.156,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02730",
@@ -23324,7 +23596,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 91.688,
-   "lng": 106.781
+   "lng": 106.781,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02731",
@@ -23332,7 +23605,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 59.953,
-   "lng": 80.25
+   "lng": 80.25,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02732",
@@ -23340,7 +23614,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 37.672,
-   "lng": 62.344
+   "lng": 62.344,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02733",
@@ -23348,7 +23623,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 38.109,
-   "lng": 61.797
+   "lng": 61.797,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02734",
@@ -23356,7 +23632,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 72.625,
-   "lng": 49.672
+   "lng": 49.672,
+   "name": "Underwater Treasure"
   },
   {
    "id": "m02735",
@@ -23364,7 +23641,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 84.891,
-   "lng": 73.891
+   "lng": 73.891,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m02736",
@@ -23372,7 +23650,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 84.984,
-   "lng": 73.547
+   "lng": 73.547,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m02737",
@@ -23380,7 +23659,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 47.656,
-   "lng": 93.813
+   "lng": 93.813,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m02738",
@@ -23388,7 +23668,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 47.156,
-   "lng": 93.188
+   "lng": 93.188,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m02739",
@@ -23396,7 +23677,8 @@
    "category": "Treasure",
    "key": "treasure",
    "lat": 87.719,
-   "lng": 108.0
+   "lng": 108.0,
+   "name": "Underwater Treasure (Underground)"
   },
   {
    "id": "m02740",
@@ -23665,7 +23947,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 59.687,
-   "lng": 89.875
+   "lng": 89.875,
+   "name": "Diagram: Wolven - Superior"
   },
   {
    "id": "m02772",
@@ -23673,7 +23956,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 35.0,
-   "lng": 72.875
+   "lng": 72.875,
+   "name": "Diagram: Wolven - Enhanced"
   },
   {
    "id": "m02773",
@@ -23681,7 +23965,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 46.062,
-   "lng": 50.843
+   "lng": 50.843,
+   "name": "Diagram: Wolven - Superior"
   },
   {
    "id": "m02774",
@@ -23689,7 +23974,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 117.031,
-   "lng": 60.312
+   "lng": 60.312,
+   "name": "Diagram: Wolven - Basic"
   },
   {
    "id": "m02775",
@@ -23697,7 +23983,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 62.796,
-   "lng": 41.718
+   "lng": 41.718,
+   "name": "Diagram: Wolven - Basic"
   },
   {
    "id": "m02776",
@@ -23705,7 +23992,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 117.437,
-   "lng": 58.687
+   "lng": 58.687,
+   "name": "Diagram: Wolven - Enhanced"
   },
   {
    "id": "m02777",
@@ -23713,7 +24001,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 89.843,
-   "lng": 69.968
+   "lng": 69.968,
+   "name": "Diagram: Wolven - Enhanced"
   },
   {
    "id": "m02778",
@@ -23721,7 +24010,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 75.437,
-   "lng": 42.484
+   "lng": 42.484,
+   "name": "Diagram: Wolven - Superior"
   },
   {
    "id": "m02779",
@@ -23729,7 +24019,8 @@
    "category": "Scavenger",
    "key": "scavenger",
    "lat": 57.031,
-   "lng": 58.375
+   "lng": 58.375,
+   "name": "Diagram: Wolven - Basic"
   },
   {
    "id": "m02780",

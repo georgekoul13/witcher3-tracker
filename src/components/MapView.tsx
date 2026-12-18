@@ -127,6 +127,12 @@ interface Props {
   linking: { questId: string; questName: string } | null;
   /** where the active quest is, when it has a spot on this map */
   activeMarker: MapMarker | null;
+  /**
+   * Somewhere to move to on demand — tapping the active-quest card, or
+   * "Show on map" in a quest. The nonce is what lets the same place be asked
+   * for twice: without a changing value the effect would not fire again.
+   */
+  focus: { lat: number; lng: number; nonce: number } | null;
   onPick: (markerId: string) => void;
   onCancelPick: () => void;
   pins: Pin[];
@@ -190,7 +196,7 @@ function onLongPress(el: HTMLElement, fire: () => void) {
 
 export default function MapView({
   region, config, markers, found, onToggleFound, selected, onSelect,
-  linkedIds, linking, onPick, onCancelPick, activeMarker,
+  linkedIds, linking, onPick, onCancelPick, activeMarker, focus,
   hiddenCategories, hideFound, pins, onAddPin, onDeletePin, editable,
 }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -366,10 +372,10 @@ export default function MapView({
       map.setMinZoom(cover);
 
       // open on the quest when there is one, rather than on the whole region
-      const focus = activeRef.current;
-      if (focus) {
-        map.setView([focus.lat, focus.lng], focusZoom(map, config), { animate: false });
-        centredOn.current = focus.id;
+      const onOpen = activeRef.current;
+      if (onOpen) {
+        map.setView([onOpen.lat, onOpen.lng], focusZoom(map, config), { animate: false });
+        centredOn.current = onOpen.id;
         map.setMaxBounds(box);
         return;
       }
@@ -540,6 +546,17 @@ export default function MapView({
       animate: true,
     });
   }, [activeMarker, config]);
+
+  /*
+   * Move where you were asked to. `region` is in the deps because switching
+   * map rebuilds the Leaflet instance: a focus set in the same tick as the
+   * region would otherwise be applied to a map that no longer exists.
+   */
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !focus) return;
+    map.setView([focus.lat, focus.lng], focusZoom(map, config), { animate: true });
+  }, [focus, region, config]);
 
   return (
     <div className="map-wrap">

@@ -337,12 +337,37 @@ export default function App() {
     return merged;
   }, [progress.links]);
 
-  /** the active quest's own spot, when it has one on the map you are looking at */
-  const activeMarker = useMemo(() => {
-    if (!activeQuest) return null;
-    const m = markerById.get(links[activeQuest.id] ?? "");
-    return m && m.region === region ? m : null;
-  }, [activeQuest, links, region]);
+  /** the active quest's spot, wherever in the world it is */
+  const activeQuestMarker = useMemo(
+    () => (activeQuest ? markerById.get(links[activeQuest.id] ?? "") ?? null : null),
+    [activeQuest, links, markerById]);
+
+  /** the same spot, but only when it is on the map you are looking at */
+  const activeMarker = useMemo(
+    () => (activeQuestMarker && activeQuestMarker.region === region ? activeQuestMarker : null),
+    [activeQuestMarker, region]);
+
+  /*
+   * Somewhere to move the map to, on demand. The nonce is what makes it work
+   * twice: asking for the same place again has to re-centre it, and without a
+   * changing value the effect downstream would not fire a second time.
+   */
+  const [focus, setFocus] = useState<{ lat: number; lng: number; nonce: number } | null>(null);
+  const nonce = useRef(0);
+
+  /** close whatever is open, switch region if need be, and go to the spot */
+  const showOnMap = useCallback((m: MapMarker) => {
+    nonce.current += 1;
+    setRegion(m.region);
+    setFocus({ lat: m.lat, lng: m.lng, nonce: nonce.current });
+    setDetail(null);
+    setPanel(null);
+    setPage("map");
+    setLastPlace({
+      name: m.name ?? m.category, region: m.region, at: Date.now(),
+      lat: m.lat, lng: m.lng,
+    });
+  }, [setLastPlace]);
 
   const linkedIds = useMemo(
     () => new Set(Object.values(links)), [links]);
@@ -581,6 +606,7 @@ export default function App() {
               }}
               hiddenCategories={EMPTY_SET} hideFound={false}
               activeMarker={activeMarker}
+              focus={focus}
               linkedIds={linkedIds}
               linking={linking}
               onPick={(markerId) => {
@@ -600,19 +626,32 @@ export default function App() {
             </div>
 
             {activeQuest && (
-              <button className="active-quest"
-                onClick={() => push(() => openQuest(activeQuest))}>
-                <span className="active-quest-label">
-                  <Icon name={TYPE_ICON[activeQuest.type] ?? "quest-side"} size={17} />
-                  Active Quest
-                </span>
-                <strong>{activeQuest.name}</strong>
-                <span className="active-quest-chips">
-                  <i>{TYPE_LABEL[activeQuest.type] ?? activeQuest.type}</i>
-                  <i>{activeQuest.zone}</i>
-                  {activeQuest.level !== null && <i>lvl {activeQuest.level}</i>}
-                </span>
-              </button>
+              <div className="active-quest">
+                {/* the card itself takes you to the place; the chevron opens
+                    the quest, so one tap does the thing you came for */}
+                <button className="active-quest-main"
+                  onClick={() => {
+                    if (activeQuestMarker) showOnMap(activeQuestMarker);
+                    else push(() => openQuest(activeQuest));
+                  }}>
+                  <span className="active-quest-label">
+                    <Icon name={TYPE_ICON[activeQuest.type] ?? "quest-side"} size={17} />
+                    Active Quest
+                    {!activeQuestMarker && <em>no location yet</em>}
+                  </span>
+                  <strong>{activeQuest.name}</strong>
+                  <span className="active-quest-chips">
+                    <i>{TYPE_LABEL[activeQuest.type] ?? activeQuest.type}</i>
+                    <i>{activeQuest.zone}</i>
+                    {activeQuest.level !== null && <i>lvl {activeQuest.level}</i>}
+                  </span>
+                </button>
+                <button className="active-quest-open"
+                  aria-label={`Open ${activeQuest.name}`}
+                  onClick={() => push(() => openQuest(activeQuest))}>
+                  <Icon name="chevron-right" size={22} />
+                </button>
+              </div>
             )}
           </div>
         )}
@@ -638,6 +677,7 @@ export default function App() {
             onToggleDetail={(k) => setDone([{ bucket: "details", id: k, value: !detailSeen[k] }])}
             linkedMarker={markerById.get(links[detail.quest.id] ?? "") ?? null}
             onLink={() => startLinking(detail.quest)}
+            onGoToPlace={showOnMap}
             onGoToMarker={(m) => {
               setRegion(m.region);
               setDetail({ kind: "marker", marker: m });
@@ -750,7 +790,7 @@ function MarkerDetail({
 
 function QuestDetail({
   quest, done, detailSeen, onToggle, onToggleDetail, onShowOnMap,
-  linkedMarker, onLink, onGoToMarker,
+  linkedMarker, onLink, onGoToMarker, onGoToPlace,
 }: {
   quest: Quest;
   done: boolean;
@@ -761,6 +801,8 @@ function QuestDetail({
   linkedMarker: MapMarker | null;
   onLink: () => void;
   onGoToMarker: (m: MapMarker) => void;
+  /** close everything and put the map on this spot */
+  onGoToPlace: (m: MapMarker) => void;
 }) {
   const region = ZONE_TO_REGION[quest.zone];
   const seen = quest.details.filter((_, i) => detailSeen[`${quest.id}:${i}`]).length;
@@ -785,6 +827,12 @@ function QuestDetail({
         <button className={done ? "" : "primary"} onClick={onToggle}>
           {done ? "Mark not done" : "Mark done"}
         </button>
+        {linkedMarker && (
+          <button onClick={() => onGoToPlace(linkedMarker)}>
+            <Icon name="location-pin" size={15} />
+            Show on map
+          </button>
+        )}
         {quest.url && (
           <a className="btn" href={quest.url} target="_blank" rel="noreferrer">
             <Icon name="external-link" size={15} />
