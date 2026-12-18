@@ -59,7 +59,7 @@ type Detail =
   | { kind: "quest"; quest: Quest }
   | null;
 
-type Panel = "quests" | "other" | "info" | "regions" | "recent" | null;
+type Panel = "quests" | "other" | "info" | "regions" | "recent" | "find" | null;
 
 /**
  * Where you were, kept across a relaunch.
@@ -355,6 +355,38 @@ export default function App() {
   const [focus, setFocus] = useState<{ lat: number; lng: number; nonce: number } | null>(null);
   const nonce = useRef(0);
 
+  /**
+   * Everywhere you can look up by name. Named markers only: the 2,013 without
+   * one all read as their category, so including them would bury the places
+   * you can actually search for under 692 rows saying "Treasure".
+   *
+   * The map you are on sorts first — hunting for Crow's Perch while standing
+   * in Velen should not mean scrolling past Skellige to reach it.
+   */
+  const findable = useMemo(() => {
+    const named = markerFile.markers.filter((m) => m.name);
+    const sorted = named.sort((a, b) => {
+      const here = (m: MapMarker) => (m.region === region ? 0 : 1);
+      return here(a) - here(b) || (a.name as string).localeCompare(b.name as string);
+    });
+    /*
+     * Plenty of names repeat — fourteen separate spots are all called
+     * "Underwater Treasure". Without a number they are fourteen identical
+     * rows and you cannot tell which one you have already tried.
+     */
+    const total = new Map<string, number>();
+    for (const m of sorted) total.set(m.name as string, (total.get(m.name as string) ?? 0) + 1);
+    const seen = new Map<string, number>();
+    return sorted.map((m) => {
+      const name = m.name as string;
+      const n = total.get(name) as number;
+      if (n === 1) return { marker: m, chips: [m.category, m.region] };
+      const i = (seen.get(name) ?? 0) + 1;
+      seen.set(name, i);
+      return { marker: m, chips: [`${i} of ${n}`, m.category, m.region] };
+    });
+  }, [region]);
+
   /** close whatever is open, switch region if need be, and go to the spot */
   const showOnMap = useCallback((m: MapMarker) => {
     nonce.current += 1;
@@ -557,6 +589,22 @@ export default function App() {
             }]} />
         )}
 
+        {panel === "find" && (
+          <ListPage title="Find a place" onBack={goBack}
+            tabs={[{
+              key: "places", label: "Places",
+              /* named markers only: the 2,013 without a name would all read
+                 "Treasure" and bury the ones you can actually search for */
+              rows: findable.map(({ marker, chips }): ListRow => ({
+                id: marker.id,
+                title: marker.name ?? marker.category,
+                done: !!progress.markers[marker.id],
+                chips,
+                onOpen: () => showOnMap(marker),
+              })),
+            }]} />
+        )}
+
         {panel === "info" && (
           <Legend categories={categories} onBack={goBack} />
         )}
@@ -569,6 +617,10 @@ export default function App() {
                 <Icon name="chevron-right" size={22} className="flip" />
               </button>
               <div className="track-actions">
+                <button className="icon-btn" onClick={() => openPanel("find", "map")}
+                  aria-label="Find a place">
+                  <Icon name="search" size={21} />
+                </button>
                 <button className="icon-btn" onClick={() => openPanel("regions", "map")}
                   aria-label="Switch map">
                   <Icon name="switch-map" size={21} />
