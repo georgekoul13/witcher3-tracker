@@ -483,7 +483,9 @@ export default function App() {
         )}
 
         {panel === "quests" && (
-          <ListPage title="Quests" onBack={goBack}
+          <ListPage title="Quests"
+            subtitle={`${quests.filter((q) => questDone[q.id]).length} of ${quests.length} done`}
+            onBack={goBack}
             tabs={[{
               key: "all", label: "Quests",
               // the guide's order is the product; it is deliberately not sortable
@@ -492,12 +494,15 @@ export default function App() {
                 title: q.name,
                 done: !!questDone[q.id],
                 active: q.id === activeQuest?.id,
+                /* no zone chip: the sticky section head above the card says
+                   it, and the room it frees goes to "order matters", which
+                   the three-chip budget used to drop */
                 chips: [
                   TYPE_LABEL[q.type] ?? q.type,
-                  q.zone,
                   ...(q.level !== null ? [`lvl ${q.level}`] : []),
                   ...(q.anytime ? [] : ["order matters"]),
                 ],
+                group: q.zone,
                 onOpen: () => push(() => openQuest(q)),
                 onSetDone: (next) => setQuestDone(q.id, next),
               })),

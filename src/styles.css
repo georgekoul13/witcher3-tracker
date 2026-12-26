@@ -633,7 +633,27 @@ a.btn:hover { background: var(--surface-3); color: var(--text); }
 .searchbox input::placeholder { color: var(--text-dim); }
 .searchbox input:focus { outline: none; }
 
-.rowcards { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+/*
+ * Block flow, not grid. A sticky element is held inside its containing block,
+ * and a grid item's containing block is its own cell — a sticky section head
+ * in a grid would stick for one row's worth of scrolling and then leave. In
+ * normal flow it travels its whole section and is pushed out by the next one.
+ */
+.rowcards { list-style: none; margin: 0; padding: 0; display: block; }
+.rowcards > .rowcard-wrap { margin-bottom: 10px; }
+
+.group-head {
+  position: sticky;
+  /* the header (8 + 48 + 16) and the search dock (4 + 56 + 24) above it */
+  top: 156px; z-index: 18;
+  margin: 0 0 10px; padding: 7px 2px 9px;
+  background: var(--bg);
+  font: 700 13px/1 Manrope, sans-serif;
+  color: var(--label); letter-spacing: .08em;
+}
+/* the first one carries the gap the search dock's fade already provides */
+.rowcards > .group-head:first-child { padding-top: 0; }
+.listpage:not(:has(.search-dock)) .group-head { top: 72px; }
 .rowcard-wrap {
   position: relative; border-radius: var(--r-md); overflow: hidden;
 }
@@ -766,6 +786,11 @@ a.btn:hover { background: var(--surface-3); color: var(--text); }
 .track-actions .icon-btn:hover { background: var(--surface-2); }
 
 /* the list header carries its own title now the app bar is gone */
+.page-title-sub {
+  display: block; margin-top: 5px;
+  font: 500 13px/1 Manrope, sans-serif; color: var(--text-dim);
+  letter-spacing: 0;
+}
 .page-title {
   margin: 0; font: 700 22px/1 Manrope, sans-serif; color: var(--text);
 }
@@ -845,10 +870,14 @@ a.btn:hover { background: var(--surface-3); color: var(--text); }
 .listpage > .search-dock {
   /* 8px top padding + 48px button + 16px bottom padding */
   position: sticky; top: 72px; z-index: 19;
-  margin: 0; padding: 0 24px;
+  margin: 0;
+  /* the air around the field is the dock's padding, not the field's margin:
+     a margin collapses out of the dock, leaving 24px it does not paint and a
+     strip of rows showing through under it */
+  padding: 4px 24px 24px;
   background: var(--bg);
 }
-.listpage > .search-dock .searchbox { margin-top: 4px; margin-bottom: 24px; }
+.listpage > .search-dock .searchbox { margin-top: 0; margin-bottom: 0; }
 /* lists with no search field still need air under the header */
 .listpage .track-head { padding-bottom: 16px; }
 

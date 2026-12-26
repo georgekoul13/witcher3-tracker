@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import Icon from "../components/Icons";
 
 /**
@@ -25,6 +25,8 @@ export interface ListRow {
   onSetDone?: (next: boolean) => void;
   /** ticks shown on the row itself, for things with no detail screen */
   toggles?: RowToggle[];
+  /** heading this row sits under; a new value starts a new sticky section */
+  group?: string;
 }
 
 export interface ListTab {
@@ -190,13 +192,15 @@ function SwipeRow({ row, index, innerRef }: {
 
 interface Props {
   title: string;
+  /** a quiet count beside the title, for a list long enough to get lost in */
+  subtitle?: string;
   tabs: ListTab[];
   onBack: () => void;
   /** a short list with nothing to find does not need a search field */
   search?: boolean;
 }
 
-export default function ListPage({ title, tabs, onBack, search = true }: Props) {
+export default function ListPage({ title, subtitle, tabs, onBack, search = true }: Props) {
   const [active, setActive] = useState(tabs[0]?.key ?? "");
   const [q, setQ] = useState("");
 
@@ -208,7 +212,10 @@ export default function ListPage({ title, tabs, onBack, search = true }: Props) 
     if (!needle) return rows;
     return rows.filter(
       (r) => r.title.toLowerCase().includes(needle)
-        || r.chips.some((c) => c.toLowerCase().includes(needle)),
+        || r.chips.some((c) => c.toLowerCase().includes(needle))
+        // the zone moved from a chip to the section head; searching "velen"
+        // has to keep working
+        || (r.group ?? "").toLowerCase().includes(needle),
     );
   }, [rows, q]);
 
@@ -228,7 +235,10 @@ export default function ListPage({ title, tabs, onBack, search = true }: Props) 
         <button className="icon-btn" onClick={onBack} aria-label="Back">
           <Icon name="chevron-right" size={22} className="flip" />
         </button>
-        <h1 className="page-title">{title}</h1>
+        <h1 className="page-title">
+          {title}
+          {subtitle && <span className="page-title-sub">{subtitle}</span>}
+        </h1>
       </header>
 
       {tabs.length > 1 && (
@@ -257,8 +267,20 @@ export default function ListPage({ title, tabs, onBack, search = true }: Props) 
 
       <ul className="rowcards">
         {shown.map((r, i) => (
-          <SwipeRow key={r.id} row={r} index={i}
-            innerRef={r.active ? (el) => { activeRef.current = el; } : undefined} />
+          <Fragment key={r.id}>
+            {/*
+              458 quests run in the guide's order, which crosses and recrosses
+              the map: 34 stretches, some of them a single detour quest. A
+              divider per stretch would be noise, but a *sticky* one is the
+              only thing on the screen that answers "where am I" — the chip on
+              a card tells you about that card, not about the scroll.
+            */}
+            {r.group && r.group !== shown[i - 1]?.group && (
+              <li className="group-head" aria-hidden="true">{r.group}</li>
+            )}
+            <SwipeRow row={r} index={i}
+              innerRef={r.active ? (el) => { activeRef.current = el; } : undefined} />
+          </Fragment>
         ))}
         {shown.length === 0 && (
           <li className="rowcards-empty">Nothing matches “{q}”.</li>
