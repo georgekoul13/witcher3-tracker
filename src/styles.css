@@ -786,6 +786,11 @@ a.btn:hover { background: var(--surface-3); color: var(--text); }
 .track-actions .icon-btn:hover { background: var(--surface-2); }
 
 /* the list header carries its own title now the app bar is gone */
+/* pushed to the far end of the header row, opposite the back button */
+.head-filter { margin-left: auto; }
+.head-filter.on { background: var(--accent); color: var(--on-accent); }
+.head-filter.on:hover { background: var(--accent); }
+
 .page-title-sub {
   display: block; margin-top: 5px;
   font: 500 13px/1 Manrope, sans-serif; color: var(--text-dim);

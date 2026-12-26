@@ -44,7 +44,7 @@ Shown even when nothing was done, which is most openings. A zero chip is
 noise; hide it, or when there is genuinely nothing, say what to do next
 instead.
 
-## 6. 458 quests in one unbroken scroll — *headers done 26 Dec, hide-done still open*
+## 6. 458 quests in one unbroken scroll — *done 26 Dec*
 
 No zone dividers, no progress in the header, and done quests stay in place in
 play order rather than collapsing. You scroll through everything you have
@@ -55,8 +55,11 @@ list has no equivalent.
 The zone chip came off the cards, since the head says it, and `order matters`
 took its place in the three-chip budget.
 
-**Still open:** the hide-done toggle. Finished quests stay in play order, so
-you scroll past them to reach what is left.
+**Done:** the filter button in the list header drops finished quests. It is
+kept in the progress file, so it survives a reload, the subtitle reads
+"· hidden" while it is on, and toggling re-anchors the scroll on the active
+quest — rows vanishing from above it would otherwise slide the view
+somewhere arbitrary.
 
 ## 7. Two primary buttons on the quest sheet
 

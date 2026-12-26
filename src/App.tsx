@@ -484,7 +484,12 @@ export default function App() {
 
         {panel === "quests" && (
           <ListPage title="Quests"
-            subtitle={`${quests.filter((q) => questDone[q.id]).length} of ${quests.length} done`}
+            subtitle={`${quests.filter((q) => questDone[q.id]).length} of ${quests.length} done${
+              progress.hideDone ? " · hidden" : ""}`}
+            hideDone={{
+              on: !!progress.hideDone,
+              onToggle: () => setProgress((p) => ({ ...p, hideDone: !p.hideDone })),
+            }}
             onBack={goBack}
             tabs={[{
               key: "all", label: "Quests",

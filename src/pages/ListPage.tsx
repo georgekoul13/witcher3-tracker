@@ -198,36 +198,45 @@ interface Props {
   onBack: () => void;
   /** a short list with nothing to find does not need a search field */
   search?: boolean;
+  /** drop finished rows from the list; the page owns the state so it persists */
+  hideDone?: { on: boolean; onToggle: () => void };
 }
 
-export default function ListPage({ title, subtitle, tabs, onBack, search = true }: Props) {
+export default function ListPage({
+  title, subtitle, tabs, onBack, search = true, hideDone,
+}: Props) {
   const [active, setActive] = useState(tabs[0]?.key ?? "");
   const [q, setQ] = useState("");
 
   const activeRef = useRef<HTMLLIElement | null>(null);
 
   const rows = tabs.find((t) => t.key === active)?.rows ?? [];
+  const hiding = !!hideDone?.on;
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    if (!needle) return rows;
-    return rows.filter(
-      (r) => r.title.toLowerCase().includes(needle)
+    return rows.filter((r) => {
+      if (hiding && r.done) return false;
+      if (!needle) return true;
+      return r.title.toLowerCase().includes(needle)
         || r.chips.some((c) => c.toLowerCase().includes(needle))
         // the zone moved from a chip to the section head; searching "velen"
         // has to keep working
-        || (r.group ?? "").toLowerCase().includes(needle),
-    );
-  }, [rows, q]);
+        || (r.group ?? "").toLowerCase().includes(needle);
+    });
+  }, [rows, q, hiding]);
 
   /*
    * Open on the thing to do next rather than at the top of 458 rows. Only
    * while the list is untouched: once they have searched or switched tab they
    * are looking for something else.
+   *
+   * Also on hiding or unhiding the finished ones: rows vanish from above the
+   * scroll, which otherwise slides the view somewhere arbitrary.
    */
   useEffect(() => {
     if (q) return;
     activeRef.current?.scrollIntoView({ block: "center" });
-  }, [active, q]);
+  }, [active, q, hiding]);
 
   return (
     <div className="page listpage">
@@ -239,6 +248,15 @@ export default function ListPage({ title, subtitle, tabs, onBack, search = true 
           {title}
           {subtitle && <span className="page-title-sub">{subtitle}</span>}
         </h1>
+        {hideDone && (
+          /* an icon alone would be a guess, so the subtitle above says
+             "done hidden" whenever this is on */
+          <button className={`icon-btn head-filter ${hiding ? "on" : ""}`}
+            aria-pressed={hiding} onClick={hideDone.onToggle}
+            aria-label={hiding ? "Show finished again" : "Hide what is finished"}>
+            <Icon name="filter" size={21} />
+          </button>
+        )}
       </header>
 
       {tabs.length > 1 && (
@@ -283,7 +301,11 @@ export default function ListPage({ title, subtitle, tabs, onBack, search = true 
           </Fragment>
         ))}
         {shown.length === 0 && (
-          <li className="rowcards-empty">Nothing matches “{q}”.</li>
+          <li className="rowcards-empty">
+            {q
+              ? <>Nothing matches “{q}”{hiding && " among what is left"}.</>
+              : "Nothing left here — it is all done."}
+          </li>
         )}
       </ul>
     </div>

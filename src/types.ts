@@ -104,6 +104,8 @@ export interface Progress extends Record<Bucket, Record<string, boolean>> {
   lastPlace?: LastPlace;
   /** "bucket:id" -> when it was ticked, so Home can show your last session */
   doneAt?: Record<string, number>;
+  /** the quest list's filter: a view setting, kept so it survives a reload */
+  hideDone?: boolean;
 }
 
 export interface LastPlace {
