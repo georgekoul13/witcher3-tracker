@@ -352,24 +352,8 @@
   "row": 46
  },
  {
-  "id": "g045",
-  "faction": "Northern Realms",
-  "name": "MONSTERS Ability: Keep a random unit card out after each round.",
-  "location": "MONSTERS Ability: Keep a random unit card out after each round.",
-  "collected": false,
-  "row": 48
- },
- {
-  "id": "g046",
-  "faction": "Northern Realms",
-  "name": "Card",
-  "location": "Location, Player",
-  "collected": false,
-  "row": 49
- },
- {
   "id": "g047",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Ghoul",
   "location": "Random",
   "collected": true,
@@ -377,7 +361,7 @@
  },
  {
   "id": "g048",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Ghoul",
   "location": "Random",
   "collected": true,
@@ -385,7 +369,7 @@
  },
  {
   "id": "g049",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Ghoul",
   "location": "Harviken's innkeep in Skellige",
   "collected": true,
@@ -393,7 +377,7 @@
  },
  {
   "id": "g050",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Nekker",
   "location": "Random",
   "collected": true,
@@ -401,7 +385,7 @@
  },
  {
   "id": "g051",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Nekker",
   "location": "Harviken's innkeep in Skellige",
   "collected": true,
@@ -409,7 +393,7 @@
  },
  {
   "id": "g052",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Nekker",
   "location": "Following the Thread off Hammond's corpse",
   "collected": true,
@@ -417,7 +401,7 @@
  },
  {
   "id": "g053",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Arachas",
   "location": "Arinbjorn's innkeep in Skellige",
   "collected": true,
@@ -425,7 +409,7 @@
  },
  {
   "id": "g054",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Arachas",
   "location": "Urialla Harbor's innkeep in Skellige",
   "collected": true,
@@ -433,7 +417,7 @@
  },
  {
   "id": "g055",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Arachas",
   "location": "Svorlag's innkeep in Skellige",
   "collected": true,
@@ -441,7 +425,7 @@
  },
  {
   "id": "g056",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Botchling",
   "location": "Jonas at The New Port Inn in Skellige",
   "collected": true,
@@ -449,7 +433,7 @@
  },
  {
   "id": "g057",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Crone: Weavess",
   "location": "Old Sage during Gwent: Velen Players",
   "collected": true,
@@ -457,7 +441,7 @@
  },
  {
   "id": "g058",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Crone: Whispess",
   "location": "Arinbjorn's innkeep",
   "collected": true,
@@ -465,7 +449,7 @@
  },
  {
   "id": "g059",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Draug",
   "location": "Crach an Craite during Gwent: Skellige Style",
   "collected": true,
@@ -473,7 +457,7 @@
  },
  {
   "id": "g060",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Earth Elemental",
   "location": "Jonas at The New Port",
   "collected": true,
@@ -481,7 +465,7 @@
  },
  {
   "id": "g061",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Eredin Bréacc Glas: The Treacherous",
   "location": "Hearts of Stone: Dulla kh'Amanni at Upper Mill",
   "collected": true,
@@ -489,7 +473,7 @@
  },
  {
   "id": "g062",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Eredin: Bringer of Death",
   "location": "Count Tybalt during High Stakes",
   "collected": true,
@@ -497,7 +481,7 @@
  },
  {
   "id": "g063",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Eredin: Commander of the Red Riders",
   "location": "Jonas at The New Port",
   "collected": true,
@@ -505,7 +489,7 @@
  },
  {
   "id": "g064",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Eredin: Destroyer of Worlds",
   "location": "Final reward for Gwent: Velen Players (can be in any order)",
   "collected": true,
@@ -513,7 +497,7 @@
  },
  {
   "id": "g065",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Fiend",
   "location": "Arinbjorn's innkeep",
   "collected": true,
@@ -521,7 +505,7 @@
  },
  {
   "id": "g066",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Foglet",
   "location": "Svorlag's innkeep",
   "collected": true,
@@ -529,7 +513,7 @@
  },
  {
   "id": "g067",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Harpy",
   "location": "Harviken's innkeep",
   "collected": true,
@@ -537,7 +521,7 @@
  },
  {
   "id": "g068",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Ice Giant",
   "location": "Svorlag's innkeep in Skellige",
   "collected": true,
@@ -545,7 +529,7 @@
  },
  {
   "id": "g069",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Leshen",
   "location": "Ermion during Gwent: Skellige Style",
   "collected": true,
@@ -553,7 +537,7 @@
  },
  {
   "id": "g070",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Toad",
   "location": "Hearts of Stone: Won from Olgierd von Everec",
   "collected": true,
@@ -561,7 +545,7 @@
  },
  {
   "id": "g071",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Vampire: Bruxa",
   "location": "Won during A Matter of Life and Death OR Blood and Wine: Rewarded for removing Louis' urn in Till Death Do You Part (NOT FROM BOTH).",
   "collected": true,
@@ -569,7 +553,7 @@
  },
  {
   "id": "g072",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Vampire: Bruxa",
   "location": "Won during A Matter of Life and Death OR Blood and Wine: Rewarded for removing Louis' urn in Till Death Do You Part (NOT FROM BOTH).",
   "collected": false,
@@ -577,7 +561,7 @@
  },
  {
   "id": "g073",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Vampire: Ekimmara",
   "location": "Svorlag's innkeep in Skellige",
   "collected": true,
@@ -585,7 +569,7 @@
  },
  {
   "id": "g074",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Vampire: Fleder",
   "location": "Harviken's innkeep",
   "collected": true,
@@ -593,7 +577,7 @@
  },
  {
   "id": "g075",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Vampire: Katakan",
   "location": "Won from Madman Lugos during Gwent: Skellige Style",
   "collected": true,
@@ -601,7 +585,7 @@
  },
  {
   "id": "g076",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Werewolf",
   "location": "Urialla Harbor's innkeep in Skellige",
   "collected": true,
@@ -609,7 +593,7 @@
  },
  {
   "id": "g077",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Arachas Behemoth",
   "location": "Random",
   "collected": true,
@@ -617,7 +601,7 @@
  },
  {
   "id": "g078",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Celaeno Harpy",
   "location": "Random",
   "collected": true,
@@ -625,7 +609,7 @@
  },
  {
   "id": "g079",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Cockatrice",
   "location": "Random",
   "collected": true,
@@ -633,7 +617,7 @@
  },
  {
   "id": "g080",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Crone: Brewess",
   "location": "Random",
   "collected": true,
@@ -641,7 +625,7 @@
  },
  {
   "id": "g081",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Endrega",
   "location": "Random",
   "collected": true,
@@ -649,7 +633,7 @@
  },
  {
   "id": "g082",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Fire Elemental",
   "location": "Random",
   "collected": true,
@@ -657,7 +641,7 @@
  },
  {
   "id": "g083",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Forktail",
   "location": "Random",
   "collected": true,
@@ -665,7 +649,7 @@
  },
  {
   "id": "g084",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Frightener",
   "location": "Random",
   "collected": true,
@@ -673,7 +657,7 @@
  },
  {
   "id": "g085",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Gargoyle",
   "location": "Random",
   "collected": true,
@@ -681,7 +665,7 @@
  },
  {
   "id": "g086",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Imlerith",
   "location": "Random",
   "collected": true,
@@ -689,7 +673,7 @@
  },
  {
   "id": "g087",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Kayran",
   "location": "Random",
   "collected": true,
@@ -697,7 +681,7 @@
  },
  {
   "id": "g088",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Vampire: Garkain",
   "location": "Random",
   "collected": true,
@@ -705,7 +689,7 @@
  },
  {
   "id": "g089",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Wyvern",
   "location": "Random",
   "collected": true,
@@ -713,7 +697,7 @@
  },
  {
   "id": "g090",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Grave Hag",
   "location": "Random",
   "collected": true,
@@ -721,7 +705,7 @@
  },
  {
   "id": "g091",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Griffin",
   "location": "Random",
   "collected": true,
@@ -729,7 +713,7 @@
  },
  {
   "id": "g092",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Plague Maiden",
   "location": "Random",
   "collected": true,
@@ -737,7 +721,7 @@
  },
  {
   "id": "g093",
-  "faction": "Northern Realms",
+  "faction": "Monsters",
   "name": "Eredin: King of the Wild Hunt",
   "location": "Base Deck",
   "collected": true,
@@ -1088,24 +1072,8 @@
   "row": 45
  },
  {
-  "id": "g137",
-  "faction": "Nilfgaard",
-  "name": "SKELLIGE Ability: 2 random unit cards from the graveyard are placed on the battlefield at the start of the third round.",
-  "location": "SKELLIGE Ability: 2 random unit cards from the graveyard are placed on the battlefield at the start of the third round.",
-  "collected": false,
-  "row": 48
- },
- {
-  "id": "g138",
-  "faction": "Nilfgaard",
-  "name": "Card",
-  "location": "Location Player",
-  "collected": false,
-  "row": 49
- },
- {
   "id": "g139",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Cerys",
   "location": "The Barrel and Bung Inn's Innkeep",
   "collected": true,
@@ -1113,7 +1081,7 @@
  },
  {
   "id": "g140",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Clan Brokvar Archer",
   "location": "Castel Ravello Vineyard's Herbalist",
   "collected": true,
@@ -1121,7 +1089,7 @@
  },
  {
   "id": "g141",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Clan Brokvar Archer",
   "location": "Base Deck",
   "collected": true,
@@ -1129,7 +1097,7 @@
  },
  {
   "id": "g142",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Clan Brokvar Archer",
   "location": "Base Deck",
   "collected": true,
@@ -1137,7 +1105,7 @@
  },
  {
   "id": "g143",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Clan Dimun Pirate",
   "location": "Dupont & Sons' merchant",
   "collected": true,
@@ -1145,7 +1113,7 @@
  },
  {
   "id": "g144",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Clan Drummond Shield Maiden",
   "location": "Base Deck",
   "collected": true,
@@ -1153,7 +1121,7 @@
  },
  {
   "id": "g145",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Clan Drummond Shield Maiden",
   "location": "Francollarts's armorer",
   "collected": true,
@@ -1161,7 +1129,7 @@
  },
  {
   "id": "g146",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Clan Drummond Shield Maiden",
   "location": "The Cockatrice Inn's Innkeep in Sansretour Marsh",
   "collected": true,
@@ -1169,7 +1137,7 @@
  },
  {
   "id": "g147",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Draig Bon-Dhu",
   "location": "The Pheasantry's Innkeep",
   "collected": true,
@@ -1177,7 +1145,7 @@
  },
  {
   "id": "g148",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Ermion",
   "location": "The Scarlet Cardinal Inn's innkeep in Francollarts",
   "collected": true,
@@ -1185,7 +1153,7 @@
  },
  {
   "id": "g149",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Kambi",
   "location": "Beauclair's armorer",
   "collected": true,
@@ -1193,7 +1161,7 @@
  },
  {
   "id": "g150",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "King Bran",
   "location": "Ducal Camerlengo in Beauclair or Quest: Gwent: To Everything - Turn, Turn, Tournament!",
   "collected": true,
@@ -1201,7 +1169,7 @@
  },
  {
   "id": "g151",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Light Longship",
   "location": "Base Deck",
   "collected": true,
@@ -1209,7 +1177,7 @@
  },
  {
   "id": "g152",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Light Longship",
   "location": "Base Deck",
   "collected": true,
@@ -1217,7 +1185,7 @@
  },
  {
   "id": "g153",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Light Longship",
   "location": "The Perfumery's merchant in Beauclair",
   "collected": true,
@@ -1225,7 +1193,7 @@
  },
  {
   "id": "g154",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Mardroeme",
   "location": "Base Deck",
   "collected": true,
@@ -1233,7 +1201,7 @@
  },
  {
   "id": "g155",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Mardroeme",
   "location": "Herbalist at Herb Store in Beauclair",
   "collected": true,
@@ -1241,7 +1209,7 @@
  },
  {
   "id": "g156",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Mardroeme",
   "location": "Beauclair Port's Madame Isabelle",
   "collected": true,
@@ -1249,7 +1217,7 @@
  },
  {
   "id": "g157",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Olaf",
   "location": "The Adder and Jewels Winery's sommelier",
   "collected": true,
@@ -1257,7 +1225,7 @@
  },
  {
   "id": "g158",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "War Longship",
   "location": "Tourney Ground's Innkeep",
   "collected": true,
@@ -1265,7 +1233,7 @@
  },
  {
   "id": "g159",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "War Longship",
   "location": "Base Deck",
   "collected": true,
@@ -1273,7 +1241,7 @@
  },
  {
   "id": "g160",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "War Longship",
   "location": "Base Deck",
   "collected": true,
@@ -1281,7 +1249,7 @@
  },
  {
   "id": "g161",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Young Berserker",
   "location": "Base Deck",
   "collected": true,
@@ -1289,7 +1257,7 @@
  },
  {
   "id": "g162",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Young Berserker",
   "location": "Tourney Ground's Blacksmith",
   "collected": true,
@@ -1297,7 +1265,7 @@
  },
  {
   "id": "g163",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Young Berserker",
   "location": "Pierre at Tailor's Workshop",
   "collected": true,
@@ -1305,7 +1273,7 @@
  },
  {
   "id": "g164",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Berserker",
   "location": "Base Deck",
   "collected": true,
@@ -1313,7 +1281,7 @@
  },
  {
   "id": "g165",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Birna Bran",
   "location": "Base Deck",
   "collected": true,
@@ -1321,7 +1289,7 @@
  },
  {
   "id": "g166",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Blueboy Lugos",
   "location": "Base Deck",
   "collected": true,
@@ -1329,7 +1297,7 @@
  },
  {
   "id": "g167",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Clan Heymaey Skald",
   "location": "Base Deck",
   "collected": true,
@@ -1337,7 +1305,7 @@
  },
  {
   "id": "g168",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Clan Tordarroch Armorsmith",
   "location": "Base Deck",
   "collected": true,
@@ -1345,7 +1313,7 @@
  },
  {
   "id": "g169",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Clan an Craite Warrior",
   "location": "Base Deck",
   "collected": true,
@@ -1353,7 +1321,7 @@
  },
  {
   "id": "g170",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Clan an Craite Warrior",
   "location": "Base Deck",
   "collected": true,
@@ -1361,7 +1329,7 @@
  },
  {
   "id": "g171",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Clan an Craite Warrior",
   "location": "Base Deck",
   "collected": true,
@@ -1369,7 +1337,7 @@
  },
  {
   "id": "g172",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Crach an Craite",
   "location": "Base Deck (Leader card)",
   "collected": true,
@@ -1377,7 +1345,7 @@
  },
  {
   "id": "g173",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Donar an Hindar",
   "location": "Base Deck",
   "collected": true,
@@ -1385,7 +1353,7 @@
  },
  {
   "id": "g174",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Hjarmar",
   "location": "Base Deck",
   "collected": true,
@@ -1393,7 +1361,7 @@
  },
  {
   "id": "g175",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Holger Blackhand",
   "location": "Base Deck",
   "collected": true,
@@ -1401,7 +1369,7 @@
  },
  {
   "id": "g176",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Madman Lugos",
   "location": "Base Deck",
   "collected": true,
@@ -1409,7 +1377,7 @@
  },
  {
   "id": "g177",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Svanrige",
   "location": "Base Deck",
   "collected": true,
@@ -1417,7 +1385,7 @@
  },
  {
   "id": "g178",
-  "faction": "Nilfgaard",
+  "faction": "Skellige",
   "name": "Udalryk",
   "location": "Base Deck",
   "collected": true,
@@ -1776,24 +1744,8 @@
   "row": 46
  },
  {
-  "id": "g223",
-  "faction": "Scoia'tael",
-  "name": "NEUTRALS Can be played in any deck.",
-  "location": "NEUTRALS Can be played in any deck.",
-  "collected": false,
-  "row": 48
- },
- {
-  "id": "g224",
-  "faction": "Scoia'tael",
-  "name": "Card",
-  "location": "Location, Player",
-  "collected": false,
-  "row": 49
- },
- {
   "id": "g225",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Cirilla Fiona Elen Riannon",
   "location": "Won from the Scoia'tael merchant during Gwent: Big City Players",
   "collected": true,
@@ -1801,7 +1753,7 @@
  },
  {
   "id": "g226",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Commander's Horn",
   "location": "Inn at the Crossroads's Innkeep OR Lindenvale's innkeep OR Marquise Serenity at the Passiflora OR Stjepan at The Alchemy OR the merchant at the circus camp near Carsten. (ONLY 3 OF THESE 5 OPTIONS)",
   "collected": true,
@@ -1809,7 +1761,7 @@
  },
  {
   "id": "g227",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Commander's Horn",
   "location": "Inn at the Crossroads's Innkeep OR Lindenvale's innkeep OR Marquise Serenity at the Passiflora OR Stjepan at The Alchemy OR the merchant at the circus camp near Carsten. (ONLY 3 OF THESE 5 OPTIONS)",
   "collected": true,
@@ -1817,7 +1769,7 @@
  },
  {
   "id": "g228",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Commander's Horn",
   "location": "Inn at the Crossroads's Innkeep OR Lindenvale's innkeep OR Marquise Serenity at the Passiflora OR Stjepan at The Alchemy OR the merchant at the circus camp near Carsten. (ONLY 3 OF THESE 5 OPTIONS)",
   "collected": true,
@@ -1825,7 +1777,7 @@
  },
  {
   "id": "g229",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Dandelion",
   "location": "Won during A Matter of Life and Death",
   "collected": true,
@@ -1833,7 +1785,7 @@
  },
  {
   "id": "g230",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Decoy",
   "location": "Elsa or Bram in White Orchard",
   "collected": true,
@@ -1841,7 +1793,7 @@
  },
  {
   "id": "g231",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Decoy",
   "location": "Crow's Perch's Quartermaster",
   "collected": true,
@@ -1849,7 +1801,7 @@
  },
  {
   "id": "g232",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Decoy",
   "location": "Seven Cats Inn's Innkeep",
   "collected": true,
@@ -1857,7 +1809,7 @@
  },
  {
   "id": "g233",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Triss Merigold",
   "location": "Lambert during Gwent: Old Pals",
   "collected": true,
@@ -1865,7 +1817,7 @@
  },
  {
   "id": "g234",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Vesemir",
   "location": "Vimme Vivaldi during Gwent: Big City Players",
   "collected": true,
@@ -1873,7 +1825,7 @@
  },
  {
   "id": "g235",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Yennefer of Vengerberg",
   "location": "Stjepan during Gwent: Playing Innkeeps",
   "collected": true,
@@ -1881,7 +1833,7 @@
  },
  {
   "id": "g236",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Zoltan Chivay",
   "location": "Aldert Geert in White Orchard or found under the Hanged Man's Tree",
   "collected": true,
@@ -1889,7 +1841,7 @@
  },
  {
   "id": "g237",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Geralt of Rivia",
   "location": "Thaler during Gwent: Playing Thaler",
   "collected": true,
@@ -1897,7 +1849,7 @@
  },
  {
   "id": "g238",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Mysterious Elf",
   "location": "Gremist during Gwent: Skellige Style",
   "collected": true,
@@ -1905,7 +1857,7 @@
  },
  {
   "id": "g239",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Scorch",
   "location": "Cunny of the Goose's Innkeep",
   "collected": true,
@@ -1913,7 +1865,7 @@
  },
  {
   "id": "g240",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Scorch",
   "location": "Jonas at the New Port Inn in Skellige",
   "collected": true,
@@ -1921,7 +1873,7 @@
  },
  {
   "id": "g241",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Scorch",
   "location": "Urialla Harbor's Innkeep in Skellige",
   "collected": true,
@@ -1929,7 +1881,7 @@
  },
  {
   "id": "g242",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Cow",
   "location": "Hearts of Stone: inside a barn in Brunwich",
   "collected": true,
@@ -1937,7 +1889,7 @@
  },
  {
   "id": "g243",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Gaunter O'Dimm",
   "location": "Hearts of Stone: Won from Hilbert during Open Sesame!",
   "collected": true,
@@ -1945,7 +1897,7 @@
  },
  {
   "id": "g244",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Gaunter O'Dimm: Darkness",
   "location": "Hearts of Stone: Dulla kh'Amanni at Upper Mill",
   "collected": true,
@@ -1953,7 +1905,7 @@
  },
  {
   "id": "g245",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Gaunter O'Dimm: Darkness",
   "location": "Hearts of Stone: Circus camp merchant near Carsten",
   "collected": true,
@@ -1961,7 +1913,7 @@
  },
  {
   "id": "g246",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Gaunter O'Dimm: Darkness",
   "location": "Hearts of Stone: Circus camp merchant near Carsten",
   "collected": true,
@@ -1969,7 +1921,7 @@
  },
  {
   "id": "g247",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Olgierd von Everec",
   "location": "Hearts of Stone: Won from Shani",
   "collected": true,
@@ -1977,7 +1929,7 @@
  },
  {
   "id": "g248",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Skellige Storm",
   "location": "Blood and Wine: Tourney Grounds' armorer",
   "collected": true,
@@ -1985,7 +1937,7 @@
  },
  {
   "id": "g249",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Skellige Storm",
   "location": "Blood and Wine: Tourney Grounds' barber",
   "collected": true,
@@ -1993,7 +1945,7 @@
  },
  {
   "id": "g250",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Skellige Storm",
   "location": "Blood and Wine: Won Beauclair Port's butcher",
   "collected": true,
@@ -2001,7 +1953,7 @@
  },
  {
   "id": "g251",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Emiel Regis Rohellec Terzieff",
   "location": "Random",
   "collected": true,
@@ -2009,7 +1961,7 @@
  },
  {
   "id": "g252",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Villentretenmerth",
   "location": "Random",
   "collected": true,
@@ -2017,7 +1969,7 @@
  },
  {
   "id": "g253",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Biting Frost",
   "location": "Base Deck",
   "collected": true,
@@ -2025,7 +1977,7 @@
  },
  {
   "id": "g254",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Biting Frost",
   "location": "Base Deck",
   "collected": true,
@@ -2033,7 +1985,7 @@
  },
  {
   "id": "g255",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Biting Frost",
   "location": "Random",
   "collected": true,
@@ -2041,7 +1993,7 @@
  },
  {
   "id": "g256",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Clear Weather",
   "location": "Base Deck",
   "collected": true,
@@ -2049,7 +2001,7 @@
  },
  {
   "id": "g257",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Clear Weather",
   "location": "Base Deck",
   "collected": true,
@@ -2057,7 +2009,7 @@
  },
  {
   "id": "g258",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Clear Weather",
   "location": "Random",
   "collected": true,
@@ -2065,7 +2017,7 @@
  },
  {
   "id": "g259",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Impenetrable Fog",
   "location": "Base Deck",
   "collected": true,
@@ -2073,7 +2025,7 @@
  },
  {
   "id": "g260",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Impenetrable Fog",
   "location": "Base Deck",
   "collected": true,
@@ -2081,7 +2033,7 @@
  },
  {
   "id": "g261",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Impenetrable Fog",
   "location": "Random",
   "collected": true,
@@ -2089,7 +2041,7 @@
  },
  {
   "id": "g262",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Torrential Rain",
   "location": "Base Deck",
   "collected": true,
@@ -2097,7 +2049,7 @@
  },
  {
   "id": "g263",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Torrential Rain",
   "location": "Random",
   "collected": true,
@@ -2105,7 +2057,7 @@
  },
  {
   "id": "g264",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Torrential Rain",
   "location": "Random",
   "collected": true,
@@ -2113,7 +2065,7 @@
  },
  {
   "id": "g265",
-  "faction": "Scoia'tael",
+  "faction": "Neutral",
   "name": "Roach",
   "location": "Base Deck",
   "collected": true,

@@ -20,10 +20,20 @@ function focusZoom(map: L.Map, config: RegionConfig) {
 /** the shallowest zoom at which the fork publishes a complete tile grid */
 const FULL_TILES = 3;
 
-/** how many times a refused tile is asked for again before it counts as gone */
-const TILE_RETRIES = 3;
-/** growing gap between those attempts, so a throttled CDN gets time to relent */
-const TILE_RETRY_MS = 450;
+/*
+ * The zoom the always-on backdrop layer stops at. Four is a 4x upscale at a
+ * region's deepest zoom — soft, but unmistakably the right ground — and at
+ * that level the whole phone frame is one or two tiles. Regions whose pyramid
+ * is shallower than this fall back to their own second-deepest level.
+ */
+const BASE_ZOOM = 4;
+
+/** first gap before a refused tile is asked for again; it doubles from here */
+const TILE_RETRY_MS = 400;
+/** the gap stops growing here, so a tile keeps trying without hammering the CDN */
+const TILE_RETRY_MAX_MS = 10_000;
+/** attempts a tile makes before the "no backdrop" notice appears — it keeps trying after */
+const TILE_RETRIES_BEFORE_NOTICE = 4;
 
 /*
  * The psychodracon fork this used to point at was deleted some time before
@@ -269,11 +279,39 @@ export default function MapView({
     });
 
     setTilesFailed(false);
-    const tiles = L.tileLayer(`${TILES}/${config.path}/{z}/{x}/{y}.jpg`, {
+    const template = `${TILES}/${config.path}/{z}/{x}/{y}.jpg`;
+
+    /*
+     * The backdrop is two layers, not one.
+     *
+     * Leaflet drops the coarse tile under a finer one as soon as the finer one
+     * settles, and a failed request settles it just as a successful one does —
+     * so a single refused tile at deep zoom leaves a hole with nothing behind
+     * it. Retrying helps only while the retry is in flight; once the view has
+     * moved on, the terrain underneath is already gone.
+     *
+     * So a second layer sits permanently below, pinned at BASE_ZOOM: it never
+     * asks for anything deeper, and at full zoom the whole frame is one or two
+     * tiles it has long since cached. A hole in the detail layer now shows
+     * blurry-but-real ground instead of a dark square, which also means a
+     * patchy connection degrades the map's sharpness rather than breaking it.
+     */
+    const baseZoom = Math.min(BASE_ZOOM, config.maxZoom - 1);
+    const base = L.tileLayer(template, {
       noWrap: true,
       bounds: box,
       minZoom: FULL_TILES,
       maxZoom: config.maxZoom,
+      maxNativeZoom: baseZoom,
+      zIndex: 1,
+    });
+
+    const tiles = L.tileLayer(template, {
+      noWrap: true,
+      bounds: box,
+      minZoom: FULL_TILES,
+      maxZoom: config.maxZoom,
+      zIndex: 2,
     });
     /*
      * The tiles are TMS (y counts up from the south), but Leaflet's own `tms`
@@ -283,8 +321,7 @@ export default function MapView({
      * the map looked almost right but never joined up across tile seams.
      * Doing the flip here keeps every region on the same, explicit rule.
      */
-    const template = `${TILES}/${config.path}/{z}/{x}/{y}.jpg`;
-    tiles.getTileUrl = (coords: L.Coords) => {
+    const tileUrl = (coords: L.Coords) => {
       const span = Math.pow(2, coords.z);
       /*
        * Rows to flip against. The geographic maps sit in the usual global
@@ -306,35 +343,73 @@ export default function MapView({
         z: coords.z,
       });
     };
+    base.getTileUrl = tileUrl;
+    tiles.getTileUrl = tileUrl;
+
+    type Pending = HTMLImageElement & { _retries?: number; _wait?: number };
+    const pending = new Set<Pending>();
+    let errors = 0;
 
     /*
-     * A tile that fails leaves a black square sitting in the middle of the
-     * map, because Leaflet drops the coarser tile underneath as soon as the
-     * finer one settles — and an error counts as settling. Deep zooms ask the
-     * CDN for a burst of tiles and some of them come back refused rather than
-     * missing, so the hole is usually temporary and worth waiting out.
-     *
-     * Retrying the same URL keeps the service worker's cache rule matching;
-     * a cache-busting query would end the URL in something other than .jpg
-     * and quietly stop the tile being stored for offline use.
+     * Giving up is what makes the hole. Leaflet keeps the coarser tile under a
+     * finer one until every tile of the new level has settled, and an error
+     * settles a tile just as a success does — so the moment the last retry
+     * fails, the blurry-but-real terrain underneath is dropped and the square
+     * goes dark. Retrying forever, with a gap that grows to TILE_RETRY_MAX_MS,
+     * keeps the tile unsettled, which keeps that parent on screen. Panning
+     * away removes the tile from the DOM and the retry stops on its own.
      */
-    let errors = 0;
-    tiles.on("tileerror", (e) => {
-      const img = e.tile as HTMLImageElement & { _retries?: number };
+    const retry = (img: Pending) => {
       const tries = (img._retries ?? 0) + 1;
-      if (tries <= TILE_RETRIES) {
-        img._retries = tries;
+      img._retries = tries;
+      // the broken-image glyph is worse than nothing while we wait
+      img.style.visibility = "hidden";
+      pending.add(img);
+      const gap = Math.min(TILE_RETRY_MS * 2 ** (tries - 1), TILE_RETRY_MAX_MS);
+      img._wait = window.setTimeout(() => {
+        pending.delete(img);
+        if (!img.isConnected) return;   // the view moved on while we waited
+        /*
+         * The same URL every time, deliberately: a cache-busting query would
+         * end the URL in something other than .jpg and quietly stop the
+         * service worker storing the tile for offline use.
+         */
         const url = img.src;
-        window.setTimeout(() => {
-          if (!img.isConnected) return;   // the view moved on while we waited
-          img.src = "";
-          img.src = url;
-        }, TILE_RETRY_MS * tries);
-        return;
-      }
-      // only tiles that have exhausted their retries count as a real failure
-      if (++errors > 4) setTilesFailed(true);
+        img.src = "";
+        img.src = url;
+      }, gap);
+    };
+
+    base.on("tileerror", (e) => retry(e.tile as Pending));
+    base.on("tileload", (e) => {
+      (e.tile as HTMLImageElement).style.visibility = "";
     });
+    tiles.on("tileerror", (e) => {
+      const img = e.tile as Pending;
+      if ((img._retries ?? 0) + 1 === TILE_RETRIES_BEFORE_NOTICE && ++errors > 4)
+        setTilesFailed(true);
+      retry(img);
+    });
+    tiles.on("tileload", (e) => {
+      (e.tile as HTMLImageElement).style.visibility = "";
+      errors = 0;
+      setTilesFailed(false);   // the backdrop came back; drop the notice
+    });
+
+    // coming back from a dead spot should not wait out a ten-second backoff
+    const wake = () => {
+      for (const img of [...pending]) {
+        window.clearTimeout(img._wait);
+        pending.delete(img);
+        if (!img.isConnected) continue;
+        img._retries = 1;
+        const url = img.src;
+        img.src = "";
+        img.src = url;
+      }
+    };
+    window.addEventListener("online", wake);
+    base.addTo(map);
     tiles.addTo(map);
 
     /*
@@ -426,6 +501,10 @@ export default function MapView({
     return () => {
       ro.disconnect();
       cancelAnimationFrame(refit);
+      window.removeEventListener("online", wake);
+      // a tile waiting out its backoff would otherwise fire into a dead map
+      for (const img of pending) window.clearTimeout(img._wait);
+      pending.clear();
       map.remove();
       mapRef.current = null;
       layerRef.current = null;
@@ -572,10 +651,10 @@ export default function MapView({
       )}
       {tilesFailed && (
         <div className="map-empty">
-          <strong>No map backdrop</strong>
+          <strong>Waiting for the map</strong>
           <span>
-            witcher3map.com serves its tiles only to its own site. Markers are
-            positioned correctly — a map image is all that's missing.
+            The backdrop isn't loading right now. Markers are positioned
+            correctly, and the tiles keep retrying on their own.
           </span>
         </div>
       )}

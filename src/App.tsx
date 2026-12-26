@@ -546,6 +546,22 @@ export default function App() {
                   onSetDone: (next) => setDone([{ bucket: "trophies", id: t2.id, value: next }]),
                 })),
               },
+              {
+                /* The recipes were being tracked all along — imported, stored
+                   and counted — with nowhere to see or tick them. They sit
+                   outside the 100% total, so this tab comes last. */
+                key: "alchemy", label: "Alchemy",
+                rows: alchemy.map((a): ListRow => ({
+                  id: a.id, title: a.name, done: !!alchemyKnown[a.id],
+                  chips: [a.category, ...(a.ingredients.length
+                    ? [a.ingredients.join(", ")] : [])],
+                  toggles: [
+                    { label: "Known", on: !!alchemyKnown[a.id],
+                      onToggle: () => setDone([{ bucket: "alchemy", id: a.id, value: !alchemyKnown[a.id] }]) },
+                  ],
+                  onSetDone: (next) => setDone([{ bucket: "alchemy", id: a.id, value: next }]),
+                })),
+              },
               /* Markers had a tab here too, and it has gone: the map is where
                  you deal with them, a pin names itself on one tap and ticks
                  off on a hold, and they were never part of the 100% anyway. */
