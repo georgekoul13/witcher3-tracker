@@ -575,10 +575,16 @@ a.btn:hover { background: var(--surface-3); color: var(--text); }
   scrollbar-width: none;
 }
 .tabstrip::-webkit-scrollbar { display: none; }
+/*
+ * Four tabs do not fit a 375px phone at the old 20px padding — the fourth sat
+ * off the edge with nothing to say it was there. They share the width instead:
+ * each may shrink to its text, and the strip still scrolls if a label is long.
+ */
 .tab {
-  flex: 0 0 auto; padding: 12px 20px; border: none;
+  flex: 0 1 auto; min-width: 0; padding: 12px 14px; border: none;
   border-radius: 12px; background: var(--surface);
   color: var(--text); font: 600 17px/1 Manrope, sans-serif;
+  white-space: nowrap;
 }
 .tab.on { background: var(--accent); color: var(--on-accent); font-weight: 700; }
 .tab.on:hover { background: var(--accent); }
