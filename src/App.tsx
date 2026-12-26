@@ -938,12 +938,14 @@ function QuestDetail({
           </ul>
         ) : (
           <>
-            <p className="now-hint">
-              No exact spot yet. Quests whose name matches a map marker are
-              linked for you; the rest you point at a spot yourself.
-            </p>
+            {/* how linking works is explained once, under "What the pins
+                mean" — three lines of it on each of the 253 quests without a
+                pin was documentation, not content */}
+            <p className="now-hint">Not pinned yet.</p>
             <div className="sheet-actions" style={{ marginTop: 10 }}>
-              <button className="primary" onClick={onLink}>Set location</button>
+              {/* quiet: "Mark done" above is what you came here for, and a
+                  second lime button competes with it for the same glance */}
+              <button onClick={onLink}>Set location</button>
               {region && <button onClick={onShowOnMap}>Open {region}</button>}
             </div>
           </>
@@ -968,9 +970,13 @@ function QuestDetail({
               const key = `${quest.id}:${i}`;
               return (
                 <li key={key} className={detailSeen[key] ? "seen" : ""}>
-                  <input type="checkbox" checked={!!detailSeen[key]}
-                    onChange={() => onToggleDetail(key)} />
-                  <span>{d.text}</span>
+                  {/* the label makes the note itself the target: the box alone
+                      is a 17px tap inside a paragraph you are already reading */}
+                  <label>
+                    <input type="checkbox" checked={!!detailSeen[key]}
+                      onChange={() => onToggleDetail(key)} />
+                    <span>{d.text}</span>
+                  </label>
                   {d.url && (
                     <a className="note-src" href={d.url} target="_blank"
                       rel="noreferrer" title={sourceLabel(d.url)}>

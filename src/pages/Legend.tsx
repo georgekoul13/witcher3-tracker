@@ -21,6 +21,15 @@ export default function Legend({
         Every marker type on this map, and how many of each are here.
       </p>
 
+      {/* said once, here, instead of on every quest that has no pin */}
+      <p className="legend-note">
+        A quest whose name matches one of these markers is linked to it for
+        you, and gets a <strong>Show on map</strong> button. Hunts mostly are
+        not: their pins are named for the diagram or the loot rather than the
+        quest. Open one and choose <strong>Set location</strong> to point at
+        the spot yourself — a link you make by hand always wins.
+      </p>
+
       <ul className="legend-list">
         {categories.map(([cat, n]) => (
           <li key={cat}>

@@ -61,14 +61,14 @@ kept in the progress file, so it survives a reload, the subtitle reads
 quest — rows vanishing from above it would otherwise slide the view
 somewhere arbitrary.
 
-## 7. Two primary buttons on the quest sheet
+## 7. Two primary buttons on the quest sheet — *done 26 Dec*
 
 `Mark done` and `Set location` are both full lime. `Mark done` is the thing
 you came for; `Set location` is a rare repair for one of the 253 quests the
 matcher could not link. Demote it to the quiet style `Open Velen & Novigrad`
 already uses.
 
-## 8. The `LOCATION` paragraph is documentation, not content
+## 8. The `LOCATION` paragraph is documentation, not content — *done 26 Dec*
 
 > No exact spot yet. Quests whose name matches a map marker are linked for
 > you; the rest you point at a spot yourself.
@@ -76,12 +76,12 @@ already uses.
 Three lines explaining the system, repeated on every one of the 253 unlinked
 quests. Say it once — in `What the pins mean` — and leave the buttons here.
 
-## 9. Notes still carry the sheet's leading hyphen
+## 9. Notes still carry the sheet's leading hyphen — *done 26 Dec*
 
 Seven of seven on the quest checked. `-During 'The Nilfgaardian Connection'…`
 Strip a leading `-` and whitespace at import.
 
-## 10. Note checkboxes are nearly invisible
+## 10. Note checkboxes are nearly invisible — *done 26 Dec*
 
 Dark grey squares on a dark grey card. They are the only interactive element
 in a long block of text and they read as decoration.
@@ -110,3 +110,10 @@ in a long block of text and they read as decoration.
 - 45% quest-to-marker coverage. The remaining 92 are scavenger and treasure
   hunts whose pins are named for the diagram or generically; see
   `witcher3-tracker-build.md`. Do not re-investigate.
+
+---
+
+## Where this stands
+
+All ten are done as of 26 Dec 2026. What is left on this screen is under
+"Smaller" and "Known, not re-raised" above; none of it has been acted on.
