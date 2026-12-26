@@ -1,0 +1,106 @@
+# UX / UI review — 26 Dec 2026
+
+Walked the app at 375 x 812 after the map and data fixes of the same day.
+The October audit (`ux-audit.md`) is superseded on the points it got wrong:
+quests and markers *are* linked now (205 of 458), search exists, the map
+follows the active quest, and the card counts it quotes are the pre-fix ones.
+
+Ranked by what it costs while actually playing.
+
+---
+
+## 1. Home wastes its first screen
+
+At 375 x 812 the top ~240px carries a settings dot, `LAST VISIT`, a region
+name and then nothing, while the tile grid runs off the bottom and the
+`Start tracking` pill covers the last row. The one screen you see every time
+you open the app shows four of its seven numbers.
+
+**Do:** pull the stack up. The region line and the session chip can sit on one
+row. Expect two more tiles above the fold.
+
+## 2. The core four and the map three look identical
+
+`Quests / Gear / Trophies / Gwent` decide the percentage. `Bandits / Nests /
+Treasures` do not — they are map tallies. They are the same tile, same type,
+same colour, in one grid, so the 919 treasures read as the biggest thing left
+to do when they count for nothing.
+
+**Do:** separate them. A rule and a quiet `ON THE MAP` label is enough.
+
+## 3. `03%`
+
+The percentage is zero-padded. `3%` is the number.
+
+## 4. The progress bar reads as a slider
+
+At 3% the fill is a lime circle the height of the bar sitting at the left end
+of a dark track. That is a slider handle. At low values it should read as a
+sliver of a bar, not a knob.
+
+## 5. `0 done last session`
+
+Shown even when nothing was done, which is most openings. A zero chip is
+noise; hide it, or when there is genuinely nothing, say what to do next
+instead.
+
+## 6. 458 quests in one unbroken scroll
+
+No zone dividers, no progress in the header, and done quests stay in place in
+play order rather than collapsing. You scroll through everything you have
+finished to reach what you have not. The map has a `hide found` control; this
+list has no equivalent.
+
+**Do:** a sticky zone header, a `458` / `22 done` count in the title, and a
+hide-done toggle. The sticky header is the one that pays off most — it tells
+you where you are in a list you cannot otherwise navigate.
+
+## 7. Two primary buttons on the quest sheet
+
+`Mark done` and `Set location` are both full lime. `Mark done` is the thing
+you came for; `Set location` is a rare repair for one of the 253 quests the
+matcher could not link. Demote it to the quiet style `Open Velen & Novigrad`
+already uses.
+
+## 8. The `LOCATION` paragraph is documentation, not content
+
+> No exact spot yet. Quests whose name matches a map marker are linked for
+> you; the rest you point at a spot yourself.
+
+Three lines explaining the system, repeated on every one of the 253 unlinked
+quests. Say it once — in `What the pins mean` — and leave the buttons here.
+
+## 9. Notes still carry the sheet's leading hyphen
+
+Seven of seven on the quest checked. `-During 'The Nilfgaardian Connection'…`
+Strip a leading `-` and whitespace at import.
+
+## 10. Note checkboxes are nearly invisible
+
+Dark grey squares on a dark grey card. They are the only interactive element
+in a long block of text and they read as decoration.
+
+---
+
+## Smaller
+
+- The quest sheet closes only by the grab handle or back; no visible close.
+- Two scavenger "gear" rows carry a whole sentence as their name
+  (`s129`, `s134`) instead of the item.
+- Alchemy chips print the full ingredient list, which wraps hard on long
+  recipes.
+
+## Known, not re-raised
+
+- Six Velen markers sit above lat 256, outside `maxBounds`: they draw but the
+  map will not pan to them.
+- Back drifts by one press after `Show on map`, which closes two layers
+  without unwinding history.
+- 1,301 pins on Velen with no category filter on the map itself.
+- `src/sidebar.ts` is orphaned.
+
+## Not a problem
+
+- 45% quest-to-marker coverage. The remaining 92 are scavenger and treasure
+  hunts whose pins are named for the diagram or generically; see
+  `witcher3-tracker-build.md`. Do not re-investigate.
