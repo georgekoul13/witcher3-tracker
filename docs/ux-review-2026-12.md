@@ -9,7 +9,7 @@ Ranked by what it costs while actually playing.
 
 ---
 
-## 1. Home wastes its first screen
+## 1. Home wastes its first screen — *done 26 Dec*
 
 At 375 x 812 the top ~240px carries a settings dot, `LAST VISIT`, a region
 name and then nothing, while the tile grid runs off the bottom and the
@@ -19,7 +19,7 @@ you open the app shows four of its seven numbers.
 **Do:** pull the stack up. The region line and the session chip can sit on one
 row. Expect two more tiles above the fold.
 
-## 2. The core four and the map three look identical
+## 2. The core four and the map three look identical — *done 26 Dec*
 
 `Quests / Gear / Trophies / Gwent` decide the percentage. `Bandits / Nests /
 Treasures` do not — they are map tallies. They are the same tile, same type,
@@ -28,32 +28,35 @@ to do when they count for nothing.
 
 **Do:** separate them. A rule and a quiet `ON THE MAP` label is enough.
 
-## 3. `03%`
+## 3. `03%` — *done 26 Dec*
 
 The percentage is zero-padded. `3%` is the number.
 
-## 4. The progress bar reads as a slider
+## 4. The progress bar reads as a slider — *done 26 Dec*
 
 At 3% the fill is a lime circle the height of the bar sitting at the left end
 of a dark track. That is a slider handle. At low values it should read as a
 sliver of a bar, not a knob.
 
-## 5. `0 done last session`
+## 5. `0 done last session` — *done 26 Dec*
 
 Shown even when nothing was done, which is most openings. A zero chip is
 noise; hide it, or when there is genuinely nothing, say what to do next
 instead.
 
-## 6. 458 quests in one unbroken scroll
+## 6. 458 quests in one unbroken scroll — *headers done 26 Dec, hide-done still open*
 
 No zone dividers, no progress in the header, and done quests stay in place in
 play order rather than collapsing. You scroll through everything you have
 finished to reach what you have not. The map has a `hide found` control; this
 list has no equivalent.
 
-**Do:** a sticky zone header, a `458` / `22 done` count in the title, and a
-hide-done toggle. The sticky header is the one that pays off most — it tells
-you where you are in a list you cannot otherwise navigate.
+**Done:** a sticky zone head per stretch, and `22 of 458 done` in the title.
+The zone chip came off the cards, since the head says it, and `order matters`
+took its place in the three-chip budget.
+
+**Still open:** the hide-done toggle. Finished quests stay in play order, so
+you scroll past them to reach what is left.
 
 ## 7. Two primary buttons on the quest sheet
 
