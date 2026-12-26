@@ -410,22 +410,33 @@ a.btn:hover { background: var(--surface-3); color: var(--text); }
   border-radius: var(--pill); background: var(--surface);
   color: var(--text-dim);
 }
-/* the gap below belongs to the wrapper, not the button: the menu hangs off
-   the wrapper's bottom edge, and a margin on the button pushed it 72px adrift */
-.avatar-wrap { margin-bottom: 72px; }
+/*
+ * The settings button used to sit on its own line above the place, with 72px
+ * under it and another 76px under the place — 148px of nothing before the
+ * first number, on the one screen that opens every time. They share a row now.
+ */
+.home-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; margin-bottom: 20px;
+}
+.home-head-text { min-width: 0; }
+.home-head .avatar-wrap { flex: 0 0 auto; }
 .home-last {
   display: flex; align-items: center; gap: 6px; margin: 0 0 6px;
   color: var(--accent); font: 600 15px/1 Manrope, sans-serif;
   letter-spacing: .04em;
 }
 .home-place {
-  margin: 0 0 76px; font: 800 32px/1.15 Manrope, sans-serif;
+  margin: 0; font: 800 32px/1.15 Manrope, sans-serif;
   color: var(--text); letter-spacing: -.02em;
+  overflow-wrap: anywhere;
 }
 .section-label {
   margin: 0 0 12px; font: 500 15px/1 Manrope, sans-serif;
   color: var(--label); letter-spacing: .02em;
 }
+/* the map tallies are a footnote to the four above, not a second headline */
+.section-label-sub { margin-top: 20px; }
 
 .total-card {
   background: var(--surface); border-radius: var(--r-md);
@@ -440,8 +451,14 @@ a.btn:hover { background: var(--surface-3); color: var(--text); }
   font: 800 19px/1 Manrope, sans-serif; color: var(--text);
   font-variant-numeric: tabular-nums;
 }
+/*
+ * The track was as tall as the minimum fill was wide, so any low percentage
+ * drew a circle at the left end and read as a slider handle rather than a
+ * bar. A slimmer track keeps the fill wider than it is tall all the way down
+ * to 1%, and gives 20px back to the layout.
+ */
 .bar {
-  --bar-h: 32px;
+  --bar-h: 12px;
   height: var(--bar-h); border-radius: var(--pill);
   background: var(--surface-3); overflow: hidden;
 }
@@ -456,6 +473,12 @@ a.btn:hover { background: var(--surface-3); color: var(--text); }
   /* 8px between columns puts the cards at the spec's 167x95 in a 390 frame */
   gap: 9px 8px;
 }
+/* three across, and shorter: a tally is a smaller claim than a category */
+.stat-grid-sub { grid-template-columns: repeat(3, 1fr); }
+.stat-grid-sub .stat-card { min-height: 78px; padding: 12px 10px; }
+.stat-grid-sub .stat-card-head { font-size: 13px; gap: 5px; }
+.stat-grid-sub .stat-card-num strong { font-size: 21px; }
+
 .stat-card {
   background: var(--surface); border-radius: var(--r-md);
   padding: 14px; min-height: 95px;
@@ -477,8 +500,15 @@ a.btn:hover { background: var(--surface-3); color: var(--text); }
   font: 500 13px/1 Manrope, sans-serif; color: var(--text-dim); font-style: normal;
 }
 
+/* the button floats over the list while you scroll; the scrim stops a card
+   being sliced clean in half behind it */
+.home::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+  height: calc(var(--btn-h) + 48px); pointer-events: none;
+  background: linear-gradient(to top, var(--bg) 42%, transparent);
+}
 .start-btn {
-  position: absolute; left: 24px; right: 24px; bottom: 18px;
+  position: absolute; left: 24px; right: 24px; bottom: 18px; z-index: 1;
   height: var(--btn-h); border-radius: var(--btn-r);
   background: var(--accent); color: var(--on-accent);
   font: 700 17px/1 Manrope, sans-serif; border: none; padding: 0;
@@ -761,6 +791,7 @@ a.btn:hover { background: var(--surface-3); color: var(--text); }
 .avatar-wrap { position: relative; display: inline-block; }
 .menu {
   position: absolute; top: calc(100% + 10px); left: 0; z-index: 900;
+  /* overridden below where the trigger sits against the right edge */
   min-width: 212px; padding: 6px;
   background: var(--surface); border-radius: 14px;
   box-shadow: var(--shadow-lg);
@@ -771,6 +802,11 @@ a.btn:hover { background: var(--surface-3); color: var(--text); }
   width: 12px; height: 12px; transform: rotate(45deg);
   background: var(--surface);
 }
+/* the settings button lives at the top right of Home, so its menu hangs from
+   that corner — anchored left it ran 140px past the edge of the screen */
+.home-head .menu { left: auto; right: 0; }
+.home-head .menu::before { left: auto; right: 17px; }
+
 .menu-item {
   display: flex; align-items: center; gap: 11px; width: 100%;
   padding: 11px 12px; border: none; border-radius: 10px;

@@ -82,48 +82,60 @@ export default function Home({
   return (
     <div className="page home">
       <div className="home-scroll">
-        <div className="avatar-wrap">
-          <button className="avatar" aria-haspopup="menu" aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((v) => !v)} aria-label="Backup">
-            <Icon name="nav-settings" size={22} />
-          </button>
-          {menuOpen && <Menu items={menu} onClose={() => setMenuOpen(false)} />}
+        {/* the greeting and the settings button share a row: stacked, they
+            cost 148px of empty space before the first real number */}
+        <div className="home-head">
+          <div className="home-head-text">
+            <p className="home-last">
+              <Icon name="location-pin" size={15} />
+              LAST VISIT
+            </p>
+            <h1 className="home-place">
+              {lastPlace?.name ?? titleCase(fallbackPlace)}
+            </h1>
+          </div>
+          <div className="avatar-wrap">
+            <button className="avatar" aria-haspopup="menu" aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((v) => !v)} aria-label="Backup">
+              <Icon name="nav-settings" size={22} />
+            </button>
+            {menuOpen && <Menu items={menu} onClose={() => setMenuOpen(false)} />}
+          </div>
         </div>
-
-        <p className="home-last">
-          <Icon name="location-pin" size={15} />
-          LAST VISIT
-        </p>
-        <h1 className="home-place">
-          {lastPlace?.name ?? titleCase(fallbackPlace)}
-        </h1>
 
         {/* what you got through last time you played, and anything you have
-            left behind; both open a list rather than explaining themselves */}
-        <div className="warn-row">
-          <button className="warn-pill" onClick={onOpenRecent}>
-            <strong>{lastSessionCount}</strong> done last session
-          </button>
-          {behind > 0 && (
-            <button className="warn-pill danger" onClick={onOpenQuests}>
-              <strong>{behind}</strong> behind you
-            </button>
-          )}
-        </div>
+            left behind; both open a list rather than explaining themselves.
+            A zero is not news, so the first pill waits until there is one */}
+        {(lastSessionCount > 0 || behind > 0) && (
+          <div className="warn-row">
+            {lastSessionCount > 0 && (
+              <button className="warn-pill" onClick={onOpenRecent}>
+                <strong>{lastSessionCount}</strong> done last session
+              </button>
+            )}
+            {behind > 0 && (
+              <button className="warn-pill danger" onClick={onOpenQuests}>
+                <strong>{behind}</strong> behind you
+              </button>
+            )}
+          </div>
+        )}
 
         <h2 className="section-label">INSIGHTS</h2>
 
         <div className="total-card">
           <div className="total-card-head">
             <span>Total progress</span>
-            <strong>{String(pct).padStart(2, "0")}%</strong>
+            <strong>{pct}%</strong>
           </div>
           <div className="bar">
-            {/* never thinner than the track is tall, so 0% still reads as a dot */}
-            <i style={{ width: `max(var(--bar-h), ${totals.pct * 100}%)` }} />
+            {/* a floor wider than the track is tall: at 0% this is still a
+                short bar, where a square minimum drew a slider's handle */}
+            <i style={{ width: `max(22px, ${totals.pct * 100}%)` }} />
           </div>
         </div>
 
+        {/* These four are the percentage above. */}
         <ul className="stat-grid">
           {core.map((c) => (
             <StatCard
@@ -134,6 +146,15 @@ export default function Home({
               total={c.total}
             />
           ))}
+        </ul>
+
+        {/*
+          These are not. They are map tallies, and mixed into the same grid the
+          919 treasures read as the biggest job left when they count for
+          nothing. Three across, under their own heading, says what they are.
+        */}
+        <h2 className="section-label section-label-sub">ON THE MAP</h2>
+        <ul className="stat-grid stat-grid-sub">
           {markerStats.map((m) => (
             <StatCard key={m.key} label={m.label} icon={m.icon}
               done={m.done} total={m.total} />
