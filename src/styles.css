@@ -308,7 +308,13 @@ input[type="checkbox"] {
 .sheet-head h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25; }
 .sheet-head p { margin: 3px 0 0; font-size: 12px; color: var(--text-faint); }
 .sheet-actions { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
-.sheet-actions button { border-radius: var(--pill); padding: 10px 15px; font-size: 13px; }
+/* same box as the a.btn beside it, so an icon sits level with its label and
+   the two line up: a plain button is display:block, which dropped the pin
+   onto the text baseline with no gap between them */
+.sheet-actions button {
+  display: inline-flex; align-items: center; gap: 7px;
+  border-radius: var(--pill); padding: 10px 15px; font-size: 13px;
+}
 .sheet-section { margin-bottom: 20px; }
 .sheet-section h4 {
   margin: 0 0 9px; font-size: 11px; text-transform: uppercase;
