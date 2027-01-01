@@ -33,6 +33,8 @@ export interface ListTab {
   key: string;
   label: string;
   rows: ListRow[];
+  /** a count for this tab alone, shown under the title while it is open */
+  subtitle?: string;
 }
 
 /** how far you have to drag before it counts */
@@ -138,7 +140,10 @@ function SwipeRow({ row, index, innerRef }: {
          before anything appears */
       style={index < 10 ? { "--i": index } as React.CSSProperties : undefined}>
       {canSwipe && (
-        <span className={`rowcard-bg ${row.done ? "undo" : ""} ${armed ? "armed" : ""}`}>
+        /* aria-hidden: this is the colour and word revealed *behind* the card
+           while you drag it. Read aloud it claimed every row was done. */
+        <span aria-hidden="true"
+          className={`rowcard-bg ${row.done ? "undo" : ""} ${armed ? "armed" : ""}`}>
           <Icon name={row.done ? "close" : "check"} size={18} />
           {row.done ? "Not done" : "Done"}
         </span>
@@ -210,8 +215,13 @@ export default function ListPage({
 
   const activeRef = useRef<HTMLLIElement | null>(null);
 
-  const rows = tabs.find((t) => t.key === active)?.rows ?? [];
+  const tab = tabs.find((t) => t.key === active);
+  const rows = tab?.rows ?? [];
   const hiding = !!hideDone?.on;
+  /* the tab's own count wins on a tabbed page; the suffix is added here so
+     every page that takes the filter says the same thing about it */
+  const sub = (tab?.subtitle ?? subtitle)
+    && `${tab?.subtitle ?? subtitle}${hiding ? " · hidden" : ""}`;
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return rows.filter((r) => {
@@ -244,10 +254,12 @@ export default function ListPage({
         <button className="icon-btn" onClick={onBack} aria-label="Back">
           <Icon name="chevron-right" size={22} className="flip" />
         </button>
-        <h1 className="page-title">
-          {title}
-          {subtitle && <span className="page-title-sub">{subtitle}</span>}
-        </h1>
+        {/* the count is a sibling of the heading, not part of it: inside, the
+            heading's accessible name came out as "Quests22 of 458 done" */}
+        <div className="page-titles">
+          <h1 className="page-title">{title}</h1>
+          {sub && <p className="page-title-sub">{sub}</p>}
+        </div>
         {hideDone && (
           /* an icon alone would be a guess, so the subtitle above says
              "done hidden" whenever this is on */
@@ -294,7 +306,11 @@ export default function ListPage({
               a card tells you about that card, not about the scroll.
             */}
             {r.group && r.group !== shown[i - 1]?.group && (
-              <li className="group-head" aria-hidden="true">{r.group}</li>
+              /* not aria-hidden: with the zone chip gone from the cards this
+                 heading is the only thing that names the zone at all */
+              <li className="group-head" role="presentation">
+                <h2>{r.group}</h2>
+              </li>
             )}
             <SwipeRow row={r} index={i}
               innerRef={r.active ? (el) => { activeRef.current = el; } : undefined} />

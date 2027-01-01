@@ -114,6 +114,14 @@ function overlay<T extends { id: string }>(
   return { ...out, ...stored };
 }
 
+/**
+ * "22 of 458 done" for a list's title. Every list says it the same way, and
+ * the verb changes because a trophy is earned and a recipe is known.
+ */
+function countOf<T>(rows: T[], isDone: (row: T) => boolean, verb: string) {
+  return `${rows.filter(isDone).length} of ${rows.length} ${verb}`;
+}
+
 export default function App() {
   const { progress, setProgress, setDone, setBucket, setLink, setLastPlace } = useProgress();
   /** read once, on the way in: later writes must not re-seed the screen */
@@ -484,8 +492,7 @@ export default function App() {
 
         {panel === "quests" && (
           <ListPage title="Quests"
-            subtitle={`${quests.filter((q) => questDone[q.id]).length} of ${quests.length} done${
-              progress.hideDone ? " · hidden" : ""}`}
+            subtitle={countOf(quests, (q) => !!questDone[q.id], "done")}
             hideDone={{
               on: !!progress.hideDone,
               onToggle: () => setProgress((p) => ({ ...p, hideDone: !p.hideDone })),
@@ -516,9 +523,16 @@ export default function App() {
 
         {panel === "other" && (
           <ListPage title="Everything else" onBack={goBack}
+            /* 259 Gwent cards and 166 recipes are exactly the lists you want
+               thinned once you are most of the way through them */
+            hideDone={{
+              on: !!progress.hideDone,
+              onToggle: () => setProgress((p) => ({ ...p, hideDone: !p.hideDone })),
+            }}
             tabs={[
               {
                 key: "gear", label: "Gear",
+                subtitle: countOf(scavenger.filter((g) => g.kind === "gear"), (g) => !!scavCrafted[g.id], "made"),
                 // gear has two states and only "made" counts toward 100%
                 rows: scavenger.filter((g) => g.kind === "gear").map((g): ListRow => ({
                   id: g.id, title: g.name, done: !!scavCrafted[g.id],
@@ -534,6 +548,7 @@ export default function App() {
               },
               {
                 key: "gwent", label: "Gwent",
+                subtitle: countOf(gwent.filter((c) => c.name), (c) => !!gwentCollected[c.id], "collected"),
                 rows: gwent.filter((c) => c.name).map((c): ListRow => ({
                   id: c.id, title: c.name ?? "", done: !!gwentCollected[c.id],
                   chips: [c.faction, ...(c.location ? [c.location] : [])],
@@ -546,6 +561,7 @@ export default function App() {
               },
               {
                 key: "trophies", label: "Trophies",
+                subtitle: countOf(trophies, (t2) => !!trophyDone[t2.id], "earned"),
                 rows: trophies.map((t2): ListRow => ({
                   id: t2.id, title: t2.name, done: !!trophyDone[t2.id],
                   chips: t2.missable ? ["Missable"] : [],
@@ -561,6 +577,7 @@ export default function App() {
                    and counted — with nowhere to see or tick them. They sit
                    outside the 100% total, so this tab comes last. */
                 key: "alchemy", label: "Alchemy",
+                subtitle: countOf(alchemy, (a) => !!alchemyKnown[a.id], "known"),
                 rows: alchemy.map((a): ListRow => ({
                   id: a.id, title: a.name, done: !!alchemyKnown[a.id],
                   chips: [a.category, ...(a.ingredients.length
