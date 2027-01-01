@@ -117,3 +117,29 @@ in a long block of text and they read as decoration.
 
 All ten are done as of 26 Dec 2026. What is left on this screen is under
 "Smaller" and "Known, not re-raised" above; none of it has been acted on.
+
+---
+
+## Audit, 1 Jan 2027
+
+A pass back over everything changed between 26 Dec and 1 Jan. Five defects,
+four of them introduced by those changes, all fixed in `f6d14aa`.
+
+| # | What | Whose |
+|---|---|---|
+| 1 | Zone heading `aria-hidden` while the zone chip was removed in the same change — the zone stopped existing for screen readers | this week's |
+| 2 | The count sat inside the `h1`, so its accessible name read "Quests22 of 458 done" | this week's |
+| 3 | `min-width: 0` let tab labels clip to "Troph" below ~350px, with no scrollbar to explain it | this week's |
+| 4 | 10px margin under the last card in every list | this week's |
+| 5 | The swipe-reveal panel behind a card announced "Done" on every row, done or not | older |
+
+Two improvements, both finishing work started this week: the hide-done filter
+now works on "Everything else" too, and each of its tabs carries its own count.
+
+### Checked and found fine
+Alchemy's ingredient chips do **not** wrap (61px + 148px against 295px
+available) — strike that from "Smaller" above. The sticky offset of 156px is
+still correct with the subtitle in place (header measures 72px). Row height
+on the collection tabs is 140px, which is roomy but deliberate: merging the
+chips and toggles onto one line would wrap on most rows, since the widest
+pair measures 471px against 295px of space.
