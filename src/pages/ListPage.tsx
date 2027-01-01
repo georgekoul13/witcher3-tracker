@@ -205,12 +205,15 @@ interface Props {
   search?: boolean;
   /** drop finished rows from the list; the page owns the state so it persists */
   hideDone?: { on: boolean; onToggle: () => void };
+  /** which tab to land on, when something opened the page at a category */
+  initialTab?: string;
 }
 
 export default function ListPage({
-  title, subtitle, tabs, onBack, search = true, hideDone,
+  title, subtitle, tabs, onBack, search = true, hideDone, initialTab,
 }: Props) {
-  const [active, setActive] = useState(tabs[0]?.key ?? "");
+  const [active, setActive] = useState(
+    tabs.some((t) => t.key === initialTab) ? initialTab! : tabs[0]?.key ?? "");
   const [q, setQ] = useState("");
 
   const activeRef = useRef<HTMLLIElement | null>(null);

@@ -40,17 +40,35 @@ function titleCase(s: string) {
   return s.toLowerCase().replace(/(^|[\s/&-])([a-z])/g, (_, sep, c) => sep + c.toUpperCase());
 }
 
-function StatCard({ label, icon, done, total }: Omit<MarkerStat, "key">) {
-  return (
-    <li className="stat-card">
-      <span className="stat-card-head">
+function StatCard({
+  label, icon, done, total, onOpen,
+}: Omit<MarkerStat, "key"> & { onOpen?: () => void }) {
+  /*
+   * "22 / 458" reads as "22 slash 458" and the label floats free of it, so
+   * the whole tile carries one name instead.
+   */
+  const name = `${label}: ${done} of ${total}`;
+  const inside = (
+    <>
+      <span className="stat-card-head" aria-hidden="true">
         <Icon name={icon} size={16} />
         {label}
       </span>
-      <span className="stat-card-num">
+      <span className="stat-card-num" aria-hidden="true">
         <strong>{done}</strong>
         <i>/{total}</i>
       </span>
+    </>
+  );
+
+  return (
+    <li className="stat-card">
+      {/* the four counted categories each have a list behind them, and the
+          number is what you look at first — so the number is the way in. The
+          map tallies below have no list, so they stay plain readouts. */}
+      {onOpen
+        ? <button className="stat-card-hit" onClick={onOpen} aria-label={name}>{inside}</button>
+        : <span className="stat-card-hit" role="text" aria-label={name}>{inside}</span>}
     </li>
   );
 }
@@ -65,13 +83,15 @@ interface Props {
   onStart: () => void;
   onOpenRecent: () => void;
   onOpenQuests: () => void;
+  /** open the list behind one of the four counted categories */
+  onOpenCategory: (key: string) => void;
   /** export / import, hung off the avatar */
   menu: MenuItem[];
 }
 
 export default function Home({
   totals, markerStats, lastPlace, fallbackPlace, lastSessionCount, behind,
-  onStart, onOpenRecent, onOpenQuests, menu,
+  onStart, onOpenRecent, onOpenQuests, onOpenCategory, menu,
 }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const pct = Math.round(totals.pct * 100);
@@ -128,7 +148,9 @@ export default function Home({
             <span>Total progress</span>
             <strong>{pct}%</strong>
           </div>
-          <div className="bar">
+          {/* the figure is right above it, so the bar is a picture of
+              something already said */}
+          <div className="bar" aria-hidden="true">
             {/* a floor wider than the track is tall: at 0% this is still a
                 short bar, where a square minimum drew a slider's handle */}
             <i style={{ width: `max(22px, ${totals.pct * 100}%)` }} />
@@ -144,6 +166,7 @@ export default function Home({
               icon={CORE_ICON[c.key] ?? "nav-quests"}
               done={c.done}
               total={c.total}
+              onOpen={() => onOpenCategory(c.key)}
             />
           ))}
         </ul>

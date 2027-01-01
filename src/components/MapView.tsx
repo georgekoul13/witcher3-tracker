@@ -563,7 +563,11 @@ export default function MapView({
           previewRef.current = m.id;
           marker.openTooltip();
         })
-        .bindTooltip(parts.join(" · "), { direction: "top", offset: [0, -14] })
+        /* Leaflet takes a tooltip string as HTML. Nothing in the current
+           2,883 markers contains a tag, but the names come from a fork we
+           re-import, so they are escaped rather than trusted. */
+        .bindTooltip(escapeHtml(parts.join(" · ")),
+                     { direction: "top", offset: [0, -14] })
         .addTo(layer);
       // Leaflet opens tooltips on hover; a phone has none, so drive it from the
       // tap instead and keep both platforms on the same two-tap behaviour
@@ -650,7 +654,9 @@ export default function MapView({
         </div>
       )}
       {tilesFailed && (
-        <div className="map-empty">
+        /* role=status: this appears on its own while you wait, with nothing
+           else announcing that the map has stopped arriving */
+        <div className="map-empty" role="status">
           <strong>Waiting for the map</strong>
           <span>
             The backdrop isn't loading right now. Markers are positioned

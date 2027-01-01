@@ -215,9 +215,11 @@ export default function App() {
   }, [page, panel, region, detail]);
 
   /** push a panel, remembering the screen it was opened from */
+  const [otherTab, setOtherTab] = useState<string | undefined>();
   const openPanel = useCallback(
-    (which: NonNullable<typeof panel>, from: Page) => push(() => {
+    (which: NonNullable<typeof panel>, from: Page, tab?: string) => push(() => {
       panelFrom.current = from;
+      setOtherTab(tab);
       setPanel(which);
     }), [push]);
 
@@ -467,6 +469,10 @@ export default function App() {
             onStart={() => push(() => setPage("map"))}
             onOpenRecent={() => openPanel("recent", "home")}
             onOpenQuests={() => openPanel("quests", "home")}
+            /* quests has its own screen; the other three are tabs of one */
+            onOpenCategory={(key) => (key === "quests"
+              ? openPanel("quests", "home")
+              : openPanel("other", "home", key))}
             menu={[
               {
                 label: "Export backup", icon: "export",
@@ -522,7 +528,7 @@ export default function App() {
         )}
 
         {panel === "other" && (
-          <ListPage title="Everything else" onBack={goBack}
+          <ListPage title="Everything else" onBack={goBack} initialTab={otherTab}
             /* 259 Gwent cards and 166 recipes are exactly the lists you want
                thinned once you are most of the way through them */
             hideDone={{
@@ -548,7 +554,11 @@ export default function App() {
               },
               {
                 key: "gwent", label: "Gwent",
-                subtitle: countOf(gwent.filter((c) => c.name), (c) => !!gwentCollected[c.id], "collected"),
+                /* Home counts 181 cards, this list has 259 rows: the same
+                   card is sold in several places and any copy earns it. The
+                   two numbers meet here, so here is where they are explained. */
+                subtitle: `${countOf(gwent.filter((c) => c.name), (c) => !!gwentCollected[c.id], "copies")
+                  } · ${new Set(gwent.filter((c) => c.name).map((c) => `${c.faction}:${c.name}`)).size} cards`,
                 rows: gwent.filter((c) => c.name).map((c): ListRow => ({
                   id: c.id, title: c.name ?? "", done: !!gwentCollected[c.id],
                   chips: [c.faction, ...(c.location ? [c.location] : [])],
@@ -733,6 +743,11 @@ export default function App() {
                     <Icon name={TYPE_ICON[activeQuest.type] ?? "quest-side"} size={17} />
                     Active Quest
                     {!activeQuestMarker && <em>no location yet</em>}
+                    {/* the card sits under a map the quest may not be on.
+                        Tapping has always switched maps; nothing said so, so
+                        the card read as a label for something on screen. */}
+                    {activeQuestMarker && !activeMarker
+                      && <em>not on this map</em>}
                   </span>
                   <strong>{activeQuest.name}</strong>
                   <span className="active-quest-chips">

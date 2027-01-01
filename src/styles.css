@@ -495,15 +495,31 @@ a.btn:hover { background: var(--surface-3); color: var(--text); }
 }
 /* three across, and shorter: a tally is a smaller claim than a category */
 .stat-grid-sub { grid-template-columns: repeat(3, 1fr); }
-.stat-grid-sub .stat-card { min-height: 78px; padding: 12px 10px; }
+.stat-grid-sub .stat-card { min-height: 78px; }
+.stat-grid-sub .stat-card-hit { padding: 12px 10px; }
 .stat-grid-sub .stat-card-head { font-size: 13px; gap: 5px; }
 .stat-grid-sub .stat-card-num strong { font-size: 21px; }
 
+/*
+ * The card is the surface; the hit area inside is the whole of it. The
+ * padding lives on the child so that a tap anywhere on a tile counts, rather
+ * than only on the 14px-inset contents.
+ */
 .stat-card {
   background: var(--surface); border-radius: var(--r-md);
-  padding: 14px; min-height: 95px;
-  display: flex; flex-direction: column; justify-content: space-between;
+  display: flex; min-height: 95px;
 }
+.stat-card-hit {
+  flex: 1; min-width: 0; padding: 14px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  /* the button resets: it has to look exactly like the static tiles below */
+  background: none; border: none; border-radius: inherit;
+  color: inherit; font: inherit; text-align: left;
+}
+button.stat-card-hit { cursor: pointer; }
+button.stat-card-hit:hover { background: var(--surface-2); }
+button.stat-card-hit:active { transform: none; }
+.stat-card:has(button):active { transform: scale(.97); }
 .stat-card-head {
   display: flex; align-items: center; gap: 7px;
   font-size: 15px; color: var(--text);
@@ -587,12 +603,16 @@ a.btn:hover { background: var(--surface-3); color: var(--text); }
 .active-quest-label {
   display: flex; align-items: center; gap: 8px;
   font-size: 15px; color: var(--text);
+  /* "Active Quest" is the fixed part: it kept the whole row to one line only
+     while the note beside it stayed short, and wrapped the moment one didn't */
+  white-space: nowrap;
 }
 .active-quest-label svg { color: var(--text); }
 /* said quietly, because it explains why tapping the card opens the quest
    instead of moving the map */
 .active-quest-label em {
   font-style: normal; font-size: 12px; color: var(--text-dim);
+  min-width: 0; overflow: hidden; text-overflow: ellipsis;
 }
 .active-quest-main > strong {
   font: 800 26px/1.15 Manrope, sans-serif; color: var(--accent);
