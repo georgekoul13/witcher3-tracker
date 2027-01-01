@@ -106,6 +106,10 @@ export interface Progress extends Record<Bucket, Record<string, boolean>> {
   doneAt?: Record<string, number>;
   /** the quest list's filter: a view setting, kept so it survives a reload */
   hideDone?: boolean;
+  /** pin categories switched off on the map; it applies on every region */
+  hiddenCategories?: string[];
+  /** drop pins already ticked off, so the map shows only what is left */
+  hideFound?: boolean;
 }
 
 export interface LastPlace {

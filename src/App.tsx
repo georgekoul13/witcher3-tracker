@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import MapView, { CATEGORY_ICON, colorFor } from "./components/MapView";
+import MapView, { CATEGORY_ICON, colorFor, pinVisible } from "./components/MapView";
 import Icon, { type IconName } from "./components/Icons";
 import Sheet from "./components/Sheet";
 import Home from "./pages/Home";
@@ -44,9 +44,6 @@ const SEEDED_LINKS: Record<string, string> = Object.fromEntries(
   (questLinkData as { links: { questId: string; markerId: string }[] })
     .links.map((l) => [l.questId, l.markerId]),
 );
-/** the map no longer filters, so this never changes */
-const EMPTY_SET: Set<string> = new Set();
-
 const PAGES = ["home", "map"] as const;
 type Page = (typeof PAGES)[number];
 const PAGE_META: Record<Page, { label: string; icon: IconName }> = {
@@ -260,6 +257,33 @@ export default function App() {
   /** every marker in the region: the map shows the lot, unfiltered */
   const regionMarkers = useMemo(
     () => markerFile.markers.filter((m) => m.region === region), [region]);
+
+  /*
+   * The two map filters. Categories are kept as an array because Progress is
+   * JSON on disk and in the backup file; a Set would not survive the trip.
+   */
+  const hiddenCategories = useMemo(
+    () => new Set(progress.hiddenCategories ?? []), [progress.hiddenCategories]);
+  const hideFound = !!progress.hideFound;
+
+  const toggleCategory = useCallback((cat: string) => setProgress((p) => {
+    const next = new Set(p.hiddenCategories ?? []);
+    if (!next.delete(cat)) next.add(cat);
+    return { ...p, hiddenCategories: [...next] };
+  }), [setProgress]);
+
+  const showAllPins = useCallback(() => setProgress(
+    (p) => ({ ...p, hiddenCategories: [], hideFound: false })), [setProgress]);
+
+  /* the map's own predicate, so the count and the map can never disagree */
+  const shownPins = useMemo(
+    () => regionMarkers.filter(
+      (m) => pinVisible(m, hiddenCategories, hideFound, progress.markers)).length,
+    [regionMarkers, hiddenCategories, hideFound, progress.markers]);
+
+  const foundHere = useMemo(
+    () => regionMarkers.filter((m) => progress.markers[m.id]).length,
+    [regionMarkers, progress.markers]);
 
   const categories = useMemo(() => {
     const counts = new Map<string, number>();
@@ -659,7 +683,12 @@ export default function App() {
         )}
 
         {panel === "info" && (
-          <Legend categories={categories} onBack={goBack} />
+          <Legend categories={categories} onBack={goBack}
+            hidden={hiddenCategories} hideFound={hideFound}
+            shown={shownPins} total={regionMarkers.length} foundHere={foundHere}
+            onToggle={toggleCategory} onShowAll={showAllPins}
+            onToggleFound={() => setProgress(
+              (p) => ({ ...p, hideFound: !p.hideFound }))} />
         )}
 
         {!panel && page === "map" && (
@@ -686,9 +715,13 @@ export default function App() {
                   aria-label="Everything else">
                   <Icon name="nav-collect" size={21} />
                 </button>
-                <button className="icon-btn" onClick={() => openPanel("info", "map")}
-                  aria-label="What the pins mean">
-                  <Icon name="info" size={21} />
+                {/* filter, not info: the screen still explains every pin,
+                    but switching them off is what you go there to do */}
+                <button className={`icon-btn ${
+                  hiddenCategories.size || hideFound ? "on" : ""}`}
+                  onClick={() => openPanel("info", "map")}
+                  aria-label="Pins: what they mean, and which to show">
+                  <Icon name="filter" size={21} />
                 </button>
               </div>
             </header>
@@ -709,7 +742,7 @@ export default function App() {
                   });
                 });
               }}
-              hiddenCategories={EMPTY_SET} hideFound={false}
+              hiddenCategories={hiddenCategories} hideFound={hideFound}
               activeMarker={activeMarker}
               focus={focus}
               linkedIds={linkedIds}

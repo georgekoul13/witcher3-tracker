@@ -722,17 +722,38 @@ button.stat-card-hit:active { transform: none; }
 /* ---------- legend ---------- */
 .legend-title { margin: 8px 0 4px; font: 800 26px/1.2 Manrope, sans-serif; }
 .legend-sub { margin: 10px 0 18px; color: var(--text-dim); }
+/* the one scrolling part of the Pins screen, under its sticky header */
+.legend-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 24px 24px; }
 .legend-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.legend-list li {
-  display: flex; align-items: center; gap: 12px;
-  padding: 11px 12px; border-radius: 12px; background: var(--surface);
+
+/* every row is a switch now, so it has to be a button that looks like a row */
+.legend-row {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 11px 12px; border: none; border-radius: 12px;
+  background: var(--surface); color: var(--text);
+  font: inherit; text-align: left;
 }
+.legend-row:hover { background: var(--surface-2); }
 .legend-list strong { font-weight: 500; font-size: 16px; }
 .legend-list i {
   margin-left: auto; font-style: normal; font-size: 14px; color: var(--text-dim);
   font-variant-numeric: tabular-nums;
 }
+/*
+ * Switched off: the row stays legible — you have to be able to read what you
+ * turned off in order to turn it back on — but loses the category's colour,
+ * which is the thing you are actually looking for on the map.
+ */
+.legend-row.off { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.legend-row.off strong { color: var(--text-faint); text-decoration: line-through; }
+.legend-row.off .legend-icon { color: var(--text-faint); opacity: .5; }
+.legend-row.off i { color: var(--text-faint); }
+
 .legend-icon { display: grid; place-items: center; flex: 0 0 auto; }
+
+/* the toolbar button lights up while anything is filtered out */
+.track-head .icon-btn.on { background: var(--accent); color: var(--on-accent); }
+.track-head .icon-btn.on:hover { background: var(--accent); }
 
 /* the map fills its own page, so on the tracking screen it has to be inset
    below the header instead of under it */
@@ -745,7 +766,8 @@ button.stat-card-hit:active { transform: none; }
 .listpage .searchbox,
 .listpage .legend-title,
 .listpage .legend-sub { flex: 0 0 auto; }
-.listpage .rowcards, .listpage .legend-list { flex: 0 0 auto; }
+.listpage .rowcards { flex: 0 0 auto; }
+.listpage > .legend-scroll { flex: 1 1 auto; }
 
 /* warnings, now that they have no screen of their own */
 .warn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }

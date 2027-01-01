@@ -516,8 +516,7 @@ export default function MapView({
   const centredOn = useRef<string | null>(null);
 
   const visible = useMemo(
-    () => markers.filter((m) =>
-      !hiddenCategories.has(m.category) && !(hideFound && found[m.id])),
+    () => markers.filter((m) => pinVisible(m, hiddenCategories, hideFound, found)),
     [markers, hiddenCategories, hideFound, found]);
 
   useEffect(() => {
@@ -687,6 +686,22 @@ export default function MapView({
       )}
     </div>
   );
+}
+
+/**
+ * Whether a pin survives the two map filters.
+ *
+ * Exported because the Pins screen prints "412 of 1,301 showing", and a count
+ * worked out separately from the filter it describes is a count that will
+ * eventually disagree with the map.
+ */
+export function pinVisible(
+  m: { category: string; id: string },
+  hidden: Set<string>,
+  hideFound: boolean,
+  found: Record<string, boolean>,
+) {
+  return !hidden.has(m.category) && !(hideFound && found[m.id]);
 }
 
 function escapeHtml(s: string) {
