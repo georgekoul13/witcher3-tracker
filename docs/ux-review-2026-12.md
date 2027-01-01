@@ -143,3 +143,31 @@ still correct with the subtitle in place (header measures 72px). Row height
 on the collection tabs is 140px, which is roomy but deliberate: merging the
 chips and toggles onto one line would wrap on most rows, since the widest
 pair measures 471px against 295px of space.
+
+## Audit of Home and the map, 1 Jan 2027
+
+Shipped in `6bb13b7`.
+
+| What | Kind |
+|---|---|
+| The Active Quest card gave no sign the quest was on another map, though tapping it has always gone there | map, defect |
+| Home's seven tiles were dead ends — the four counted ones now open their list | home, improvement |
+| Home said Gwent 181, the list said 259, with nothing explaining it | both, defect |
+| A tile read as two fragments, "Quests" and "/458"; one name now | home, a11y |
+| The progress bar duplicated the figure beside it, unlabelled | home, a11y |
+| The "waiting for the map" notice was drawn but never spoken | map, a11y |
+| Tooltip text went into Leaflet unescaped | map, hardening |
+
+### Checked and found fine
+Every `<strong>` on Home looked absent from the accessibility tree. It is
+not — `read_page` does not surface those nodes in that subtree. The same tool
+also shows `aria-hidden` content and a `hidden` file input. Verify a11y
+findings against the DOM, not that tree.
+
+The new-pin form has no Save button, only Cancel and the Enter key. It is
+behind `editable={DEV}` and never reaches the phone, so it is left alone.
+
+### Still open, deliberately
+The map is unreachable by keyboard or screen reader — 1,302 markers, none
+focusable. That is Leaflet's model, and this is a phone-first personal app.
+A category filter for those 1,302 pins is still the largest real gap.
