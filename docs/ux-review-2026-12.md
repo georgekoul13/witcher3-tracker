@@ -170,4 +170,27 @@ behind `editable={DEV}` and never reaches the phone, so it is left alone.
 ### Still open, deliberately
 The map is unreachable by keyboard or screen reader — 1,302 markers, none
 focusable. That is Leaflet's model, and this is a phone-first personal app.
-A category filter for those 1,302 pins is still the largest real gap.
+A category filter for those 1,302 pins was the largest real gap; it shipped
+on 1 Jan 2027 in `0989bdf`.
+
+## Map pin filter, 1 Jan 2027
+
+`0989bdf`. The last item on the open list.
+
+`MapView` had taken `hiddenCategories` and `hideFound` since it was written,
+both wired to constants, so the filter existed and did nothing. The switches
+went on the legend rather than a new sheet — that list already carries every
+icon, name and count — and the screen is now "Pins", reached by a filter
+glyph in the map toolbar that lights while anything is hidden.
+
+- Hiding is **by category, across every region**. Set once, not per map.
+- "Ones you have found" is the other half, and the more useful one late on.
+- The header counts what is really drawn ("871 of 1,301 showing") by calling
+  `pinVisible`, exported from MapView, so the count cannot drift from the map.
+- Both settings live in the progress file, so they survive a reload and go
+  into the backup. Categories are an array, since a Set does not survive JSON.
+
+Verified: Velen 1,301 − 318 Treasure − 112 Signpost = 871, and Leaflet drew
+872 (the 871 plus the active-quest pin). Hiding 112 found pins gave 1,189 and
+1,190 drawn. Treasure stayed hidden crossing to Skellige, and everything
+survived a reload.
