@@ -591,19 +591,46 @@ export default function App() {
             tabs={[
               {
                 key: "gear", label: "Gear",
-                subtitle: countOf(scavenger.filter((g) => g.kind === "gear"), (g) => !!scavCrafted[g.id], "made"),
-                // gear has two states and only "made" counts toward 100%
-                rows: scavenger.filter((g) => g.kind === "gear").map((g): ListRow => ({
-                  id: g.id, title: g.name, note: g.note, done: !!scavCrafted[g.id],
-                  chips: [g.hunt, ...(g.section ? [g.section] : [])],
-                  toggles: [
-                    { label: "Found", on: !!scavFound[g.id],
-                      onToggle: () => setDone([{ bucket: "scavFound", id: g.id, value: !scavFound[g.id] }]) },
-                    { label: "Made", on: !!scavCrafted[g.id],
-                      onToggle: () => setDone([{ bucket: "scavCrafted", id: g.id, value: !scavCrafted[g.id] }]) },
-                  ],
-                  onSetDone: (next) => setDone([{ bucket: "scavCrafted", id: g.id, value: next }]),
-                })),
+                /*
+                 * 153 diagrams, but 170 rows: the other 17 are the maps and
+                 * notes each hunt starts with, which do not count toward 100%
+                 * and so are not in the figure. Said here, like Gwent's.
+                 */
+                subtitle: `${countOf(
+                  scavenger.filter((g) => g.kind === "gear"),
+                  (g) => !!scavCrafted[g.id], "made",
+                )} · ${scavenger.filter((g) => g.kind === "purchase").length} to get`,
+                /*
+                 * Grouped by hunt, in the workbook's own order, which puts the
+                 * maps at the head of each hunt — where they belong, since
+                 * buying one is what marks that hunt's diagrams on your map.
+                 * Flat, this was 153 rows distinguished only by a chip.
+                 */
+                rows: scavenger.map((g): ListRow => {
+                  // a map is bought, never crafted, so it has the one state
+                  const buy = g.kind === "purchase";
+                  const done = !!(buy ? scavFound[g.id] : scavCrafted[g.id]);
+                  const bucket = buy ? "scavFound" : "scavCrafted";
+                  return {
+                    id: g.id, title: g.name, note: g.note, done,
+                    group: g.hunt,
+                    // the hunt is the heading now; the part number is not
+                    chips: g.section && !buy ? [g.section] : [],
+                    /* one state, but still a button: beside rows that show
+                       Found and Made, a row with neither reads as not
+                       tickable, and the swipe is the only other way */
+                    toggles: buy ? [
+                      { label: "Got it", on: !!scavFound[g.id],
+                        onToggle: () => setDone([{ bucket: "scavFound", id: g.id, value: !scavFound[g.id] }]) },
+                    ] : [
+                      { label: "Found", on: !!scavFound[g.id],
+                        onToggle: () => setDone([{ bucket: "scavFound", id: g.id, value: !scavFound[g.id] }]) },
+                      { label: "Made", on: !!scavCrafted[g.id],
+                        onToggle: () => setDone([{ bucket: "scavCrafted", id: g.id, value: !scavCrafted[g.id] }]) },
+                    ],
+                    onSetDone: (next) => setDone([{ bucket, id: g.id, value: next }]),
+                  };
+                }),
               },
               {
                 key: "gwent", label: "Gwent",

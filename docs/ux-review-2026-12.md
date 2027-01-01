@@ -227,7 +227,34 @@ are a note under it, which search also matches.
 
 ### Left open
 - `src/sidebar.ts` is orphaned — 64 lines from the old resizable desktop
-  layout, no references in source and none in the bundle. Not deleted.
-- The 17 `kind: "purchase"` scavenger rows are in the data but rendered
-  nowhere. Buying those maps is how you get the diagrams, so this may be a
-  real gap rather than a deliberate omission.
+  layout, no references in source and none in the bundle.
+  *Deleted, 1 Jan 2027. The bundle hash did not change, which is the proof it
+  was never shipped.*
+
+## The gear list, grouped by hunt — 1 Jan 2027
+
+The 17 `kind: "purchase"` rows were in the data and rendered nowhere, because
+the tab filtered on `kind === "gear"` and a map has no "Made" state. They are
+not collectibles: fourteen are the maps and notes you buy, and three are
+quest-gated (Forgotten Wolf's come from *In the Eternal Fire's Shadow*,
+Manticore's from Lafargue, Viper's from Countess Mignole). Buying one is what
+marks that hunt's diagrams on your map, so without them the list asked you to
+find 31 Bear diagrams without mentioning the map that shows all of them.
+
+The data already knew where they go: the seven hunts are contiguous blocks and
+every purchase sits at the head of its own. So the tab is grouped by hunt now,
+using the same sticky headings as the quest list, and they fall into place at
+the top of each. The hunt chip came off the cards, the way the zone chip did
+when zones became headings.
+
+They do not count toward 100%, so the figure stays gear-only and the rest is
+said beside it: `0 of 153 made · 17 to get`. Each gets one "Got it" rather
+than Found and Made — beside rows showing two buttons, a row with none reads
+as untickable.
+
+All 17 were also split into a title and a note, like the four VIPER rows
+above: row titles are one line by design, and the whole sentence was being cut
+off at the ellipsis. Nothing was invented — the split is at "from", so
+"Buy Adalbert Kermith's map (1) from the merchant of Blackbough" is now that
+map, with the shop under it. Searching still matches the note, so "Hieronymus"
+finds all six Wolf rows.
