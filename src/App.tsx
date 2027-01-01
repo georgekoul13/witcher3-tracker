@@ -172,8 +172,19 @@ export default function App() {
   }, []);
   const goBack = useCallback(() => history.back(), []);
 
+  /*
+   * How many history entries the current view owns: one per level you pushed
+   * to get here. `push` adds one, a back press spends one.
+   */
+  const depthOf = (v: typeof view.current) =>
+    (v.page !== "home" ? 1 : 0) + (v.panel ? 1 : 0) + (v.detail ? 1 : 0);
+
+  /* pops we asked for ourselves, which must not also unwind a level */
+  const collapsing = useRef(0);
+
   useEffect(() => {
     const onPop = () => {
+      if (collapsing.current > 0) { collapsing.current -= 1; return; }
       const v = view.current;
       setDir("back");
       if (v.detail) { setDetail(null); return; }
@@ -421,8 +432,25 @@ export default function App() {
     });
   }, [region]);
 
+  /*
+   * Jumping straight to the map closes a panel and a detail at once, and the
+   * history entries they pushed have to go with them, or the next back press
+   * spends one on nothing. Swallow the pops we cause here: the state is being
+   * set below, so the handler must not also unwind a level.
+   */
+  const collapseToMap = useCallback(() => {
+    const extra = depthOf(view.current) - 1;   // the map itself is one level
+    if (extra > 0) {
+      collapsing.current = extra;
+      history.go(-extra);
+    } else if (extra < 0) {
+      history.pushState(null, "");             // came from Home, which owns none
+    }
+  }, []);
+
   /** close whatever is open, switch region if need be, and go to the spot */
   const showOnMap = useCallback((m: MapMarker) => {
+    collapseToMap();
     nonce.current += 1;
     setRegion(m.region);
     setFocus({ lat: m.lat, lng: m.lng, nonce: nonce.current });
@@ -433,19 +461,20 @@ export default function App() {
       name: m.name ?? m.category, region: m.region, at: Date.now(),
       lat: m.lat, lng: m.lng,
     });
-  }, [setLastPlace]);
+  }, [setLastPlace, collapseToMap]);
 
   const linkedIds = useMemo(
     () => new Set(Object.values(links)), [links]);
 
   /** start picking a location for a quest: jump to its region and arm the map */
   const startLinking = useCallback((q: Quest) => {
+    collapseToMap();                       // same collapse, same bookkeeping
     const r = ZONE_TO_REGION[q.zone];
     if (r) setRegion(r);
     setLinking({ questId: q.id, questName: q.name });
     setDetail(null);
     setPage("map");
-  }, []);
+  }, [collapseToMap]);
 
   /*
    * A quest and the place it happens are one thing to tick off, so marking
@@ -565,7 +594,7 @@ export default function App() {
                 subtitle: countOf(scavenger.filter((g) => g.kind === "gear"), (g) => !!scavCrafted[g.id], "made"),
                 // gear has two states and only "made" counts toward 100%
                 rows: scavenger.filter((g) => g.kind === "gear").map((g): ListRow => ({
-                  id: g.id, title: g.name, done: !!scavCrafted[g.id],
+                  id: g.id, title: g.name, note: g.note, done: !!scavCrafted[g.id],
                   chips: [g.hunt, ...(g.section ? [g.section] : [])],
                   toggles: [
                     { label: "Found", on: !!scavFound[g.id],

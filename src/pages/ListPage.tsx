@@ -17,6 +17,8 @@ export interface ListRow {
   id: string;
   title: string;
   chips: string[];
+  /** a dim second line: where to find it, when the title alone won't say */
+  note?: string;
   done?: boolean;
   /** the one thing to do next, highlighted apart from the rest */
   active?: boolean;
@@ -172,6 +174,10 @@ function SwipeRow({ row, index, innerRef }: {
           {row.done && <i className="chip-state done">Done</i>}
         </span>
 
+        {/* the workbook wrote a few of these as one long sentence; the item
+            is the title and the directions belong under it */}
+        {row.note && <span className="rowcard-note">{row.note}</span>}
+
         {row.chips.length > 0 && (
           <span className="rowcard-chips">
             {fitChips(row.chips).map((c, i) => <i key={i}>{c}</i>)}
@@ -231,6 +237,7 @@ export default function ListPage({
       if (hiding && r.done) return false;
       if (!needle) return true;
       return r.title.toLowerCase().includes(needle)
+        || (r.note ?? "").toLowerCase().includes(needle)
         || r.chips.some((c) => c.toLowerCase().includes(needle))
         // the zone moved from a chip to the section head; searching "velen"
         // has to keep working

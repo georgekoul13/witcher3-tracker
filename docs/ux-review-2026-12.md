@@ -194,3 +194,40 @@ Verified: Velen 1,301 − 318 Treasure − 112 Signpost = 871, and Leaflet drew
 872 (the 871 plus the active-quest pin). Hiding 112 found pins gave 1,189 and
 1,190 drawn. Treasure stayed hidden crossing to Skellige, and everything
 survived a reload.
+
+## The remaining bugs, 1 Jan 2027
+
+**Focusing a marker did nothing unless the map changed region.** The worst of
+the four, and it had been silently breaking *Find a place* and *Show on map*
+since both were built. Opening a panel unmounts the map, so picking a place
+remounts it — and the mount runs `fitView` in a `requestAnimationFrame`, which
+lands *after* every effect and re-centres on the active quest. Focus was
+applied and then immediately thrown away. It only ever looked like it worked
+when the place you picked *was* the active quest. `fitView` now honours a
+pending focus before falling back to the quest.
+
+**Velen's map was cropped.** Its config declared the region 256 × 240 units,
+but the tile pyramid is 72 × 64 tiles at zoom 6, which at the constant 4 units
+per tile is 288 × 256. Eight tile rows off the top and four columns off the
+east were never rendered, and `maxBounds` — built from the same numbers —
+fenced them off. The six markers above lat 256 sat in exactly that strip. The
+scale is unchanged either way, so nothing moved: the same marker centres on the
+same image tile, to the pixel, before and after. The other three flat regions
+(Toussaint, Kaer Morhen, Gaunter's realm) were already right.
+
+**Back drifted after *Show on map*.** Navigation keeps one history entry per
+level you pushed. Jumping to the map closes a panel and a detail at once but
+left their entries behind, so the next back press was spent on nothing. The
+jump now pops the entries it makes redundant, swallowing those pops so they
+don't also unwind a level.
+
+**Four VIPER rows had the item name buried in a sentence** while their
+siblings read "Armor", "Boots". The item is the title now and the directions
+are a note under it, which search also matches.
+
+### Left open
+- `src/sidebar.ts` is orphaned — 64 lines from the old resizable desktop
+  layout, no references in source and none in the bundle. Not deleted.
+- The 17 `kind: "purchase"` scavenger rows are in the data but rendered
+  nowhere. Buying those maps is how you get the diagrams, so this may be a
+  real gap rather than a deliberate omission.

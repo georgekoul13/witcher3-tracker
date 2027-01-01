@@ -1052,3 +1052,10 @@ button:active, .btn:active, .tab:active, .menu-item:active { transform: scale(.9
     transition-duration: .001ms !important;
   }
 }
+
+/* directions under a scavenger row: secondary, and allowed to wrap, since
+   the whole point is the sentence the title no longer carries */
+.rowcard-note {
+  display: block; margin: 3px 0 0;
+  font: 400 12.5px/1.4 Manrope, sans-serif; color: var(--text-dim);
+}

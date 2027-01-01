@@ -228,6 +228,15 @@ export default function MapView({
   /** read inside the map effect, which does not re-run when the quest changes */
   const activeRef = useRef(activeMarker);
   activeRef.current = activeMarker;
+  /*
+   * Where we were last asked to look, and whether we have been there yet.
+   * Opening a panel unmounts the map, so "go to this marker" has to survive
+   * the remount — the deferred fit below runs after every effect and would
+   * otherwise put the view straight back on the active quest.
+   */
+  const focusRef = useRef(focus);
+  focusRef.current = focus;
+  const appliedFocus = useRef<number | null>(null);
   const markerRefs = useRef(new Map<string, L.Marker>());
 
   const clearPreview = () => {
@@ -446,6 +455,21 @@ export default function MapView({
       // and snapping back afterwards
       map.setMinZoom(cover);
 
+      /*
+       * Somewhere you asked for beats the quest you are on: picking a place
+       * out of search, or "Show on map", means you want to see that, not the
+       * thing the guide says is next.
+       */
+      const want = focusRef.current;
+      if (want) {
+        /* mark it spent either way: the effect below must not then animate
+           to the place we have just jumped to */
+        appliedFocus.current = want.nonce;
+        map.setView([want.lat, want.lng], focusZoom(map, config), { animate: false });
+        map.setMaxBounds(box);
+        return;
+      }
+
       // open on the quest when there is one, rather than on the whole region
       const onOpen = activeRef.current;
       if (onOpen) {
@@ -637,6 +661,8 @@ export default function MapView({
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !focus) return;
+    if (appliedFocus.current === focus.nonce) return;   // the fit already went
+    appliedFocus.current = focus.nonce;
     map.setView([focus.lat, focus.lng], focusZoom(map, config), { animate: true });
   }, [focus, region, config]);
 

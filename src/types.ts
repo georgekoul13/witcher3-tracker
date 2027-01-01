@@ -126,6 +126,8 @@ export interface ScavengerItem {
   hunt: string;
   section: string | null;
   name: string;
+  /** where to find it, when the workbook buried that in the name */
+  note?: string;
   kind: "gear" | "purchase";
   found: boolean;
   crafted: boolean | null;
